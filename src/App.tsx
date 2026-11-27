@@ -579,8 +579,8 @@ return (
 <h2 className="text-5xl md:text-8xl font-black tracking-tighter">{t.contact.subtitle}</h2>
 <div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
 <WhatsAppButton label={t.contact.getInTouch} />
-<a href="mailto:trimtmm@gmail.com" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-sm font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors">
-<Mail className="w-4 h-4" /> trimtmm@gmail.com
+<a href="mailto:info@ttrim.studio" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-sm font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors">
+<Mail className="w-4 h-4" /> info@ttrim.studio
 </a>
 </div>
 </section>

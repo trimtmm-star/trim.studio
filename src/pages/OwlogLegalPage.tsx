@@ -3,7 +3,7 @@ import { Link, Navigate, useParams } from 'react-router-dom';
 import { ArrowLeft, Mail } from 'lucide-react';
 import MeshBackground from '../components/MeshBackground';
 
-const EMAIL = 'trimtmm@gmail.com';
+const EMAIL = 'info@ttrim.studio';
 
 /** A block is a paragraph, or a bullet list when it's an array. */
 type Block = string | string[];

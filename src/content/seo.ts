@@ -50,7 +50,7 @@ export const LOCAL_BUSINESS = {
   logo: `${SITE}/brand/icon-512.png`,
   image: `${SITE}/work/detailingbros.webp`,
   telephone: '+32451130597',
-  email: 'trimtmm@gmail.com',
+  email: 'info@ttrim.studio',
   vatID: 'BE1036404220',
   priceRange: '€€',
   address: {

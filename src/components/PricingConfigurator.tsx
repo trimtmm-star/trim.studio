@@ -92,7 +92,7 @@ export default function PricingConfigurator({ lang = 'nl' as 'nl' | 'en' }) {
       submit: 'Vraag offerte aan',
       sending: 'Versturen...',
       sent: 'Verstuurd — we nemen snel contact op.',
-      error: 'Er ging iets mis. Probeer opnieuw of mail trimtmm@gmail.com.',
+      error: 'Er ging iets mis. Probeer opnieuw of mail info@ttrim.studio.',
     },
     en: {
       step1: '1. Choose your package',
@@ -110,7 +110,7 @@ export default function PricingConfigurator({ lang = 'nl' as 'nl' | 'en' }) {
       submit: 'Request quote',
       sending: 'Sending...',
       sent: "Sent — we'll get back to you shortly.",
-      error: 'Something went wrong. Try again or email trimtmm@gmail.com.',
+      error: 'Something went wrong. Try again or email info@ttrim.studio.',
     },
   }[lang];
 

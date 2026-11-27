@@ -93,13 +93,13 @@ export default function CardPage() {
               <Phone className="w-5 h-5" /> Bellen
             </a>
             <a
-              href="mailto:trimtmm@gmail.com"
+              href="mailto:info@ttrim.studio"
               className="flex flex-col items-center gap-2 rounded-2xl bg-white/10 border border-white/15 py-4 text-sm font-semibold active:scale-[0.98] transition-transform"
             >
               <Mail className="w-5 h-5" /> E-mail
             </a>
           </div>
-          <p className="mt-1 text-xs text-white/50 tracking-wide">{PHONE_LABEL} · trimtmm@gmail.com</p>
+          <p className="mt-1 text-xs text-white/50 tracking-wide">{PHONE_LABEL} · info@ttrim.studio</p>
         </motion.div>
 
         <motion.div {...rise(4)} className="mt-14 w-full text-left">

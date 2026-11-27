@@ -17,7 +17,7 @@ const copy: Record<'nl' | 'en', Copy> = {
     cookieBtn: 'Cookievoorkeuren wijzigen',
     sections: [
       { h: '1. Wie is verantwoordelijk', p: [
-        'Trim Tahirsylaj (ttrim.studio), eenmanszaak, BTW BE1036404220, Schoonstraat 175A, 9940 Evergem, België. E-mail: trimtmm@gmail.com. Ik ben de verwerkingsverantwoordelijke voor de gegevens die via deze website worden verzameld.',
+        'Trim Tahirsylaj (ttrim.studio), eenmanszaak, BTW BE1036404220, Schoonstraat 175A, 9940 Evergem, België. E-mail: info@ttrim.studio. Ik ben de verwerkingsverantwoordelijke voor de gegevens die via deze website worden verzameld.',
       ]},
       { h: '2. Welke gegevens ik verzamel en waarom', p: [
         ['Contact via e-mail of WhatsApp — naam, e-mailadres of telefoonnummer en de inhoud van je bericht. Doel: je vraag beantwoorden en een eventuele offerte opmaken. Rechtsgrond: precontractuele maatregelen (art. 6.1.b AVG).',
@@ -40,7 +40,7 @@ const copy: Record<'nl' | 'en', Copy> = {
         'Deze site plaatst geen cookies vóór je keuze in de banner. Bij "Weigeren" worden alleen strikt noodzakelijke opslagitems gebruikt. Bij "Aanvaarden" worden de onderstaande analytics-cookies geplaatst. Je keuze kan je altijd wijzigen via de link "Cookies" onderaan elke pagina.',
       ]},
       { h: '6. Jouw rechten', p: [
-        'Je hebt recht op inzage, verbetering, wissing, beperking, overdraagbaarheid en bezwaar, en je kan een gegeven toestemming op elk moment intrekken (zonder dat dit de rechtmatigheid van de verwerking vóór de intrekking aantast). Mail naar trimtmm@gmail.com; ik antwoord binnen 30 dagen. Je kan ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, www.gegevensbeschermingsautoriteit.be.',
+        'Je hebt recht op inzage, verbetering, wissing, beperking, overdraagbaarheid en bezwaar, en je kan een gegeven toestemming op elk moment intrekken (zonder dat dit de rechtmatigheid van de verwerking vóór de intrekking aantast). Mail naar info@ttrim.studio; ik antwoord binnen 30 dagen. Je kan ook een klacht indienen bij de Gegevensbeschermingsautoriteit, Drukpersstraat 35, 1000 Brussel, www.gegevensbeschermingsautoriteit.be.',
       ]},
       { h: '7. Beveiliging en wijzigingen', p: [
         'De site wordt uitsluitend via HTTPS aangeboden en de toegang tot de gegevens is beperkt tot mijzelf. Dit beleid kan worden aangepast; de datum bovenaan geeft de laatste versie aan.',
@@ -62,7 +62,7 @@ const copy: Record<'nl' | 'en', Copy> = {
     cookieBtn: 'Change cookie preferences',
     sections: [
       { h: '1. Who is responsible', p: [
-        'Trim Tahirsylaj (ttrim.studio), sole trader, VAT BE1036404220, Schoonstraat 175A, 9940 Evergem, Belgium. E-mail: trimtmm@gmail.com. I am the data controller for the data collected through this website.',
+        'Trim Tahirsylaj (ttrim.studio), sole trader, VAT BE1036404220, Schoonstraat 175A, 9940 Evergem, Belgium. E-mail: info@ttrim.studio. I am the data controller for the data collected through this website.',
       ]},
       { h: '2. What data I collect and why', p: [
         ['Contact by e-mail or WhatsApp — name, e-mail address or phone number and the content of your message. Purpose: answering your request and preparing a quote. Legal basis: pre-contractual steps (art. 6.1.b GDPR).',
@@ -85,7 +85,7 @@ const copy: Record<'nl' | 'en', Copy> = {
         'This site sets no cookies before you make a choice in the banner. With "Reject" only strictly necessary storage is used. With "Accept" the analytics cookies listed below are set. You can change your choice at any time via the "Cookies" link at the bottom of every page.',
       ]},
       { h: '6. Your rights', p: [
-        'You have the right to access, rectify, erase, restrict, port and object, and you can withdraw consent at any time (without affecting the lawfulness of processing before withdrawal). E-mail trimtmm@gmail.com; I reply within 30 days. You can also lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels, www.dataprotectionauthority.be.',
+        'You have the right to access, rectify, erase, restrict, port and object, and you can withdraw consent at any time (without affecting the lawfulness of processing before withdrawal). E-mail info@ttrim.studio; I reply within 30 days. You can also lodge a complaint with the Belgian Data Protection Authority, Rue de la Presse 35, 1000 Brussels, www.dataprotectionauthority.be.',
       ]},
       { h: '7. Security and changes', p: [
         'The site is served over HTTPS only and access to the data is limited to me. This policy may be updated; the date at the top indicates the current version.',
