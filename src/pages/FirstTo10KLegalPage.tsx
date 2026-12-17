@@ -75,6 +75,7 @@ const documents: Record<string, Doc> = {
       { h: '3. Regole del gioco', body: [
         [
           'Tutti partono da zero, anche chi entra dopo: conta solo quanto guadagni da quel momento.',
+          'Chi crea la sfida può farla partire subito o da una data scelta (per esempio il 1° gennaio). Prima di quel giorno si può entrare, ma non si segnano guadagni, e chi esce non fa il pegno.',
           'Conta solo il netto che entra davvero in tasca (dopo tasse e spese): stipendio, lavoro, vendite.',
           'Investimenti, ETF e valori che cambiano ogni giorno non contano.',
           'Gli importi sono dichiarati dagli utenti e l’app non li verifica.',
