@@ -26,6 +26,9 @@ export const ROUTES: RouteMeta[] = [
     description: 'Owlog is een trading journal voor iPhone: houd je trades bij, bekijk statistieken en herken je patronen.',
     priority: 0.6,
   },
+  { path: '/10k/supporto', title: 'Supporto — First to 10K', description: 'Aiuto e contatti per First to 10K, il gioco tra amici a chi arriva primo a 10K.', priority: 0.3 },
+  { path: '/10k/privacy', title: 'Informativa privacy — First to 10K', description: 'Quali dati usa First to 10K, dove sono conservati e quali sono i tuoi diritti (GDPR).', priority: 0.2 },
+  { path: '/10k/termini', title: 'Termini di servizio — First to 10K', description: 'Le regole di First to 10K: nessun soldo passa dall’app, importi auto-dichiarati, solo maggiorenni.', priority: 0.2 },
   {
     path: '/privacy',
     title: 'Privacy & cookies | ttrim.studio',

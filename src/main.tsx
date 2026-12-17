@@ -16,6 +16,7 @@ const pages: PageSet = {
   Privacy: lazy(() => import('./pages/PrivacyPage.tsx')),
   Owlog: lazy(() => import('./pages/OwlogPage.tsx')),
   OwlogLegal: lazy(() => import('./pages/OwlogLegalPage.tsx')),
+  FirstTo10KLegal: lazy(() => import('./pages/FirstTo10KLegalPage.tsx')),
   Card: lazy(() => import('./pages/CardPage.tsx')),
   Content: lazy(() => import('./pages/ContentPage.tsx')),
 };

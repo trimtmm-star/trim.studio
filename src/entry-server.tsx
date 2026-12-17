@@ -5,6 +5,7 @@ import PricingPage from './pages/PricingPage';
 import PrivacyPage from './pages/PrivacyPage';
 import OwlogPage from './pages/OwlogPage';
 import OwlogLegalPage from './pages/OwlogLegalPage';
+import FirstTo10KLegalPage from './pages/FirstTo10KLegalPage';
 import CardPage from './pages/CardPage';
 import ContentPage from './pages/ContentPage';
 
@@ -17,6 +18,7 @@ const pages: PageSet = {
   Privacy: PrivacyPage,
   Owlog: OwlogPage,
   OwlogLegal: OwlogLegalPage,
+  FirstTo10KLegal: FirstTo10KLegalPage,
   Card: CardPage,
   Content: ContentPage,
 };
