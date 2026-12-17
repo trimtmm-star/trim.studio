@@ -79,6 +79,8 @@ const documents: Record<string, Doc> = {
           'Investimenti, ETF e valori che cambiano ogni giorno non contano.',
           'Gli importi sono dichiarati dagli utenti e l’app non li verifica.',
           'Appena qualcuno raggiunge il traguardo la sfida si chiude per tutti; l’ultimo in classifica fa il pegno.',
+          'Se la sfida ha una data limite e nessuno arriva al traguardo, vince chi ha di più a fine giornata. A pari merito si vince, o si fa il pegno, insieme.',
+          'Chi abbandona una sfida in corso fa il pegno insieme all’ultimo e non può rientrare.',
         ],
       ]},
       { h: '4. Età e comportamento', body: [
