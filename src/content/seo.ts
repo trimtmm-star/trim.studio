@@ -29,6 +29,12 @@ export const ROUTES: RouteMeta[] = [
   { path: '/10k/supporto', title: 'Supporto — First to 10K', description: 'Aiuto e contatti per First to 10K, il gioco tra amici a chi arriva primo a 10K.', priority: 0.3 },
   { path: '/10k/privacy', title: 'Informativa privacy — First to 10K', description: 'Quali dati usa First to 10K, dove sono conservati e quali sono i tuoi diritti (GDPR).', priority: 0.2 },
   { path: '/10k/termini', title: 'Termini di servizio — First to 10K', description: 'Le regole di First to 10K: nessun soldo passa dall’app, importi auto-dichiarati, solo maggiorenni.', priority: 0.2 },
+  { path: '/10k/en/support', title: 'Support — First to 10K', description: 'Help and contact for First to 10K, the game between friends: who gets to 10K first.', priority: 0.3 },
+  { path: '/10k/en/privacy', title: 'Privacy policy — First to 10K', description: 'What data First to 10K uses, where it is stored and what your rights are (GDPR).', priority: 0.2 },
+  { path: '/10k/en/terms', title: 'Terms of service — First to 10K', description: 'The rules of First to 10K: no money goes through the app, self-declared amounts, adults only.', priority: 0.2 },
+  { path: '/10k/nl/ondersteuning', title: 'Ondersteuning — First to 10K', description: 'Hulp en contact voor First to 10K, het spel tussen vrienden: wie haalt als eerste 10K.', priority: 0.3 },
+  { path: '/10k/nl/privacy', title: 'Privacybeleid — First to 10K', description: 'Welke gegevens First to 10K gebruikt, waar ze bewaard worden en welke rechten je hebt (AVG).', priority: 0.2 },
+  { path: '/10k/nl/voorwaarden', title: 'Gebruiksvoorwaarden — First to 10K', description: 'De regels van First to 10K: er gaat geen geld door de app, zelf opgegeven bedragen, alleen volwassenen.', priority: 0.2 },
   {
     path: '/privacy',
     title: 'Privacy & cookies | ttrim.studio',

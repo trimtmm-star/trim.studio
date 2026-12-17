@@ -42,6 +42,7 @@ export default function AppRoutes({ pages: P }: { pages: PageSet }) {
           <Route path="/owlog" element={<P.Owlog />} />
           <Route path="/owlog/:doc" element={<P.OwlogLegal />} />
           <Route path="/10k/:doc" element={<P.FirstTo10KLegal />} />
+          <Route path="/10k/:lang/:doc" element={<P.FirstTo10KLegal />} />
           <Route path="/card" element={<P.Card />} />
           {PAGES.map((p) => <Fragment key={p.path}><Route path={p.path} element={<P.Content />} /></Fragment>)}
         </Routes>
