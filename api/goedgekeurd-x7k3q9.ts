@@ -1,4 +1,11 @@
-<!DOCTYPE html>
+/**
+ * GET /api/goedgekeurd-x7k3q9 — pagina privata per l'invito QR (Casa Tahirsylaj).
+ * Indirizzo non indovinabile, noindex, e dopo la scadenza risponde 404.
+ * Scadenza: 23/12/2026 23:59 (Europe/Brussels). Poi si puo' cancellare questo file.
+ */
+const EXPIRES = Date.parse('2026-12-23T22:59:00Z');
+
+const HTML = `<!DOCTYPE html>
 <html lang="nl-BE">
 <head>
 <meta charset="utf-8">
@@ -44,3 +51,18 @@
   </main>
 </body>
 </html>
+`;
+
+export async function GET() {
+  if (Date.now() > EXPIRES) {
+    return new Response('Not found', { status: 404, headers: { 'Cache-Control': 'no-store' } });
+  }
+  return new Response(HTML, {
+    status: 200,
+    headers: {
+      'Content-Type': 'text/html; charset=utf-8',
+      'Cache-Control': 'no-store',
+      'X-Robots-Tag': 'noindex, nofollow, noarchive',
+    },
+  });
+}
