@@ -117,6 +117,11 @@ export async function POST(request: Request) {
       } catch (error) {
         console.error('chat error', error instanceof Anthropic.APIError ? `${error.status} ${error.message}` : error);
         controller.enqueue(encoder.encode('Er ging iets mis. Stuur Trim gerust een WhatsApp: +32 451 13 05 97.'));
+        // Preview deployments only: show the cause, to debug without the logs. Never in production.
+        if (process.env.VERCEL_ENV === 'preview') {
+          const why = error instanceof Anthropic.APIError ? `${error.status} ${error.message}` : String(error);
+          controller.enqueue(encoder.encode(`\n\n[preview] ${why.slice(0, 300)}`));
+        }
       } finally {
         controller.close();
       }
