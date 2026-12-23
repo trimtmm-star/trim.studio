@@ -21,6 +21,7 @@ const it: Record<string, Doc> = {
       { h: '2. Dati che trattiamo', body: [
         [
           'Accesso: l’identificativo che Apple crea per l’app con “Accedi con Apple” e l’indirizzo email che Apple ci passa (può essere un indirizzo anonimo di inoltro se scegli “Nascondi la mia email”). Non riceviamo mai la tua password Apple.',
+          'Accesso su Android: con “Accedi con Google” riceviamo l’identificativo dell’account, l’indirizzo email, il nome e il link alla foto del profilo Google (l’app non mostra la foto). Non riceviamo mai la tua password Google.',
           'Profilo: il nome o soprannome, l’emoji e il colore che scegli tu.',
           'Gioco: le sfide che crei o a cui partecipi (nome, traguardo, pegno), gli importi che inserisci tu con data e nota facoltativa, le reazioni rapide e i badge.',
           'Notifiche: il codice del dispositivo per le notifiche push, solo se le attivi, e la lingua dell’app perché le notifiche arrivino nella tua lingua.',
@@ -31,7 +32,7 @@ const it: Record<string, Doc> = {
       { h: '3. Perché e con quale base giuridica', body: [
         [
           'Far funzionare il gioco (account, sfide, classifica, storico): esecuzione del servizio che chiedi (art. 6.1.b GDPR).',
-          'Notifiche push: il tuo consenso, che puoi revocare in ogni momento dalle impostazioni dell’iPhone (art. 6.1.a).',
+          'Notifiche push: il tuo consenso, che puoi revocare in ogni momento dalle impostazioni del telefono (art. 6.1.a).',
           'Gestire segnalazioni e abusi e proteggere gli altri giocatori: legittimo interesse (art. 6.1.f).',
         ],
         'Gli importi che inserisci riguardano il tuo reddito: li trattiamo con particolare cura, li usiamo solo per il gioco e non li comunichiamo mai a nessuno fuori dal tuo gruppo.',
@@ -42,7 +43,8 @@ const it: Record<string, Doc> = {
       { h: '5. Dove sono conservati e fornitori', body: [
         [
           'Supabase (database e accesso): server nell’Unione Europea, in Irlanda.',
-          'Apple: “Accedi con Apple” e invio delle notifiche push.',
+          'Apple: “Accedi con Apple” e invio delle notifiche push su iPhone.',
+          'Google: “Accedi con Google” e invio delle notifiche push su Android (Firebase Cloud Messaging). Può comportare trasferimenti fuori dall’UE, coperti dalle garanzie previste dal GDPR.',
         ],
         'Questi fornitori trattano i dati solo per conto nostro e per far funzionare l’app.',
       ]},
@@ -124,6 +126,7 @@ const en: Record<string, Doc> = {
       { h: '2. Data we process', body: [
         [
           'Sign-in: the identifier Apple creates for the app with “Sign in with Apple” and the email address Apple passes to us (it can be an anonymous relay address if you choose “Hide My Email”). We never receive your Apple password.',
+          'Sign-in on Android: with “Sign in with Google” we receive your account identifier, email address, name and the link to your Google profile picture (the app does not show the picture). We never receive your Google password.',
           'Profile: the name or nickname, emoji and color you choose.',
           'Game: the challenges you create or join (name, goal, forfeit), the amounts you enter yourself with date and optional note, quick reactions and badges.',
           'Notifications: your device’s push notification token, only if you turn them on, and the app language so notifications arrive in your language.',
@@ -134,7 +137,7 @@ const en: Record<string, Doc> = {
       { h: '3. Why, and on what legal basis', body: [
         [
           'Running the game (account, challenges, leaderboard, history): performance of the service you ask for (Art. 6(1)(b) GDPR).',
-          'Push notifications: your consent, which you can withdraw at any time in your iPhone settings (Art. 6(1)(a)).',
+          'Push notifications: your consent, which you can withdraw at any time in your phone settings (Art. 6(1)(a)).',
           'Handling reports and abuse and protecting other players: legitimate interest (Art. 6(1)(f)).',
         ],
         'The amounts you enter are about your income: we treat them with particular care, use them only for the game and never share them with anyone outside your group.',
@@ -145,7 +148,8 @@ const en: Record<string, Doc> = {
       { h: '5. Where it is stored and providers', body: [
         [
           'Supabase (database and sign-in): servers in the European Union, in Ireland.',
-          'Apple: “Sign in with Apple” and delivery of push notifications.',
+          'Apple: “Sign in with Apple” and delivery of push notifications on iPhone.',
+          'Google: “Sign in with Google” and delivery of push notifications on Android (Firebase Cloud Messaging). This may involve transfers outside the EU, covered by the safeguards required by the GDPR.',
         ],
         'These providers process data only on our behalf and to run the app.',
       ]},
@@ -224,6 +228,7 @@ const nl: Record<string, Doc> = {
       { h: '2. Gegevens die we verwerken', body: [
         [
           'Inloggen: de identificatie die Apple voor de app aanmaakt met “Inloggen met Apple” en het e-mailadres dat Apple ons doorgeeft (dat kan een anoniem doorstuuradres zijn als je “Verberg mijn e-mail” kiest). We ontvangen nooit je Apple-wachtwoord.',
+          'Inloggen op Android: met “Inloggen met Google” ontvangen we de identificatie van je account, je e-mailadres, je naam en de link naar je Google-profielfoto (de app toont de foto niet). We ontvangen nooit je Google-wachtwoord.',
           'Profiel: de naam of bijnaam, emoji en kleur die je zelf kiest.',
           'Spel: de uitdagingen die je aanmaakt of waaraan je meedoet (naam, doel, opdracht), de bedragen die je zelf invoert met datum en optionele notitie, snelle reacties en badges.',
           'Meldingen: de pushcode van je toestel, alleen als je meldingen aanzet, en de taal van de app zodat meldingen in jouw taal aankomen.',
@@ -234,7 +239,7 @@ const nl: Record<string, Doc> = {
       { h: '3. Waarom, en op welke rechtsgrond', body: [
         [
           'Het spel laten werken (account, uitdagingen, klassement, geschiedenis): uitvoering van de dienst die je vraagt (art. 6.1.b AVG).',
-          'Pushmeldingen: je toestemming, die je altijd kunt intrekken in de instellingen van je iPhone (art. 6.1.a).',
+          'Pushmeldingen: je toestemming, die je altijd kunt intrekken in de instellingen van je telefoon (art. 6.1.a).',
           'Meldingen en misbruik afhandelen en andere spelers beschermen: gerechtvaardigd belang (art. 6.1.f).',
         ],
         'De bedragen die je invoert gaan over je inkomen: we behandelen ze met extra zorg, gebruiken ze alleen voor het spel en delen ze nooit met iemand buiten je groep.',
@@ -245,7 +250,8 @@ const nl: Record<string, Doc> = {
       { h: '5. Waar ze bewaard worden en leveranciers', body: [
         [
           'Supabase (database en inloggen): servers in de Europese Unie, in Ierland.',
-          'Apple: “Inloggen met Apple” en het versturen van pushmeldingen.',
+          'Apple: “Inloggen met Apple” en het versturen van pushmeldingen op iPhone.',
+          'Google: “Inloggen met Google” en het versturen van pushmeldingen op Android (Firebase Cloud Messaging). Dit kan doorgifte buiten de EU inhouden, met de waarborgen die de AVG vereist.',
         ],
         'Deze leveranciers verwerken gegevens alleen in onze opdracht en om de app te laten werken.',
       ]},
@@ -317,9 +323,9 @@ const nl: Record<string, Doc> = {
 
 type Lang = 'it' | 'en' | 'nl';
 const LANGS: Record<Lang, { docs: Record<string, Doc>; order: string[]; prefix: string; updated: string; label: string }> = {
-  it: { docs: it, order: ['supporto', 'privacy', 'termini'], prefix: '/10k', updated: 'Ultimo aggiornamento: 17 dicembre 2026', label: 'Italiano' },
-  en: { docs: en, order: ['support', 'privacy', 'terms'], prefix: '/10k/en', updated: 'Last updated: December 17, 2026', label: 'English' },
-  nl: { docs: nl, order: ['ondersteuning', 'privacy', 'voorwaarden'], prefix: '/10k/nl', updated: 'Laatst bijgewerkt: 17 december 2026', label: 'Nederlands' },
+  it: { docs: it, order: ['supporto', 'privacy', 'termini'], prefix: '/10k', updated: 'Ultimo aggiornamento: 23 dicembre 2026', label: 'Italiano' },
+  en: { docs: en, order: ['support', 'privacy', 'terms'], prefix: '/10k/en', updated: 'Last updated: December 23, 2026', label: 'English' },
+  nl: { docs: nl, order: ['ondersteuning', 'privacy', 'voorwaarden'], prefix: '/10k/nl', updated: 'Laatst bijgewerkt: 23 december 2026', label: 'Nederlands' },
 };
 /** Same page in the other languages: support/privacy/terms sit at the same index in every order list. */
 const counterpart = (from: Lang, doc: string, to: Lang) => {
