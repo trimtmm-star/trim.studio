@@ -1,0 +1,12 @@
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "studio.ttrim.firstto10k",
+      "sha256_cert_fingerprints": [
+        "EE:84:21:CE:41:1C:2D:3C:6D:E4:60:B8:31:1E:BA:EF:5B:71:03:52:52:38:8A:A9:8A:87:D3:62:66:89:0A:61"
+      ]
+    }
+  }
+]
