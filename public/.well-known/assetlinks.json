@@ -5,7 +5,10 @@
       "namespace": "android_app",
       "package_name": "studio.ttrim.firstto10k",
       "sha256_cert_fingerprints": [
-        "EE:84:21:CE:41:1C:2D:3C:6D:E4:60:B8:31:1E:BA:EF:5B:71:03:52:52:38:8A:A9:8A:87:D3:62:66:89:0A:61"
+        "EE:84:21:CE:41:1C:2D:3C:6D:E4:60:B8:31:1E:BA:EF:5B:71:03:52:52:38:8A:A9:8A:87:D3:62:66:89:0A:61",
+        "DC:7B:D6:B7:7C:E4:AC:3B:8A:C3:B9:DC:EF:2F:6E:B1:8F:4F:20:16:EC:BF:B0:C5:37:1B:45:C8:E4:0C:36:0B",
+        "07:33:3D:EC:BA:B0:71:03:F0:DD:78:A2:F0:EF:3B:EB:1B:84:20:53:49:35:50:F8:60:CF:73:C1:1D:0F:7A:42",
+        "62:57:AD:52:79:43:71:5C:C1:39:7D:45:EE:B2:10:21:07:6C:75:4E:68:F2:DF:6A:9F:13:5D:F5:A1:9C:F2:77"
       ]
     }
   }
