@@ -573,7 +573,7 @@ export const PAGES: ContentPage[] = [
             items: [
               'De site bestaat in het Engels, Frans en Arabisch',
               'De diensten staan uitgelegd, onder meer juridisch advies, contractbeheer en openbare aanbestedingen in Afrikaanse landen',
-              'Een bezoeker kan contact opnemen via de contactpagina',
+              'Een bezoeker kan contact opnemen via een formulier, e-mail of telefoon',
             ],
           },
         ],
