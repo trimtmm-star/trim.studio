@@ -44,6 +44,14 @@
     <script>
     gtag('js', new Date());
     gtag('config', 'G-0MXNWNE9W8');
+    // Klikken op telefoon, WhatsApp en e-mail (alleen na toestemming: __gaLoaded)
+    document.addEventListener('click', function (e) {
+      var a = window.__gaLoaded && e.target.closest && e.target.closest('a[href]');
+      if (!a) return;
+      var h = a.getAttribute('href');
+      var n = /^tel:/.test(h) ? 'click_phone' : /^mailto:/.test(h) ? 'click_email' : /wa\.me|whatsapp\.com/.test(h) ? 'click_whatsapp' : null;
+      if (n) gtag('event', n, { transport_type: 'beacon' });
+    }, true);
     </script>
   </head>
   <body>

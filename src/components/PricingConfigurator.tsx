@@ -148,6 +148,7 @@ export default function PricingConfigurator({ lang = 'nl' as 'nl' | 'en' }) {
         body: JSON.stringify(payload),
       });
       if (!res.ok) throw new Error('Webhook error');
+      if ((window as any).__gaLoaded) (window as any).gtag('event', 'generate_lead', { form: 'offerte' });
       setStatus('sent');
     } catch (err) {
       setStatus('error');
