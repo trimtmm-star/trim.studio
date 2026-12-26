@@ -60,3 +60,36 @@ ${ROUTES.map((r) => `  <url><loc>${SITE}${r.path === '/' ? '/' : r.path}</loc><l
 `;
 writeFileSync(join(dist, 'sitemap.xml'), sitemap);
 console.log(`sitemap.xml: ${ROUTES.length} urls`);
+
+// Plain-text versions for AI assistants (llms.txt convention): an index of the
+// site and the full text of the content pages, built from the same source.
+const lb = LOCAL_BUSINESS;
+const intro = `# ttrim.studio
+
+> ${ROUTES[0].description}
+
+Eenmanszaak van ${lb.alternateName}, ${lb.address.streetAddress}, ${lb.address.postalCode} ${lb.address.addressLocality}. Telefoon en WhatsApp: ${lb.telephone}. E-mail: ${lb.email}. BTW ${lb.vatID}.
+`;
+const listed = ROUTES.filter((r) => !r.path.startsWith('/10k') && r.path !== '/privacy');
+writeFileSync(join(dist, 'llms.txt'), `${intro}
+## Pagina's
+
+${listed.map((r) => `- [${r.title}](${SITE}${r.path}): ${r.description}`).join('\n')}
+
+## Volledige tekst
+
+- [llms-full.txt](${SITE}/llms-full.txt)
+`);
+const blockText = (b) =>
+  b.type === 'p' ? b.text
+    : b.type === 'list' ? b.items.map((i) => `- ${i}`).join('\n')
+    : b.type === 'links' ? b.items.map((l) => `- [${l.label}](${SITE}${l.to}): ${l.text}`).join('\n')
+    : [b.head, ...b.rows].map((r) => r.join(' | ')).join('\n');
+writeFileSync(join(dist, 'llms-full.txt'), [intro, ...PAGES.map((p) => [
+  `## ${p.h1}`,
+  `${SITE}${p.path}`,
+  p.intro,
+  ...p.sections.map((x) => `### ${x.h2}\n\n${x.blocks.map(blockText).join('\n\n')}`),
+  ...(p.faq ? [`### Veelgestelde vragen\n\n${p.faq.map((f) => `${f.q}\n${f.a}`).join('\n\n')}`] : []),
+].join('\n\n'))].join('\n\n'));
+console.log('llms.txt, llms-full.txt');
