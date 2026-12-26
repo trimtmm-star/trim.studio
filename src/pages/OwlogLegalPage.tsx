@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { ArrowLeft, Mail } from 'lucide-react';
-import MeshBackground from '../components/MeshBackground';
+import LegalLayout from '../components/LegalLayout';
 
 const EMAIL = 'info@ttrim.studio';
 
@@ -165,45 +164,23 @@ export default function OwlogLegalPage() {
   if (!page) return <Navigate to="/owlog" replace />;
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
-      <MeshBackground />
-      <main className="relative z-10 mx-auto max-w-3xl px-6 pt-[max(4rem,calc(env(safe-area-inset-top)+2rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] md:py-24">
-        <Link to="/owlog" className="inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white">
-          <ArrowLeft className="h-4 w-4" /> Owlog
-        </Link>
-
-        <div className="mt-10 flex items-center gap-4">
-          <img src="/owlog/icon.webp" alt="" className="h-14 w-14 rounded-2xl" />
-          <div>
-            <h1 className="text-3xl font-medium tracking-tight md:text-4xl">{page.title}</h1>
-            <p className="mt-1 text-xs uppercase tracking-widest text-white/40">{page.updated}</p>
-          </div>
-        </div>
-
-        {page.intro && <p className="mt-10 leading-relaxed text-white/70">{page.intro}</p>}
-
-        {doc === 'support' && (
-          <a href={`mailto:${EMAIL}?subject=Owlog%20support`}
-            className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white px-6 py-4 font-semibold text-black transition-transform hover:scale-[1.02]">
-            <Mail className="h-5 w-5" /> {EMAIL}
-          </a>
-        )}
-
-        {page.sections.map((section) => (
-          <section key={section.h} className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <h2 className="text-lg font-medium">{section.h}</h2>
-            {section.body.map((block, i) => Array.isArray(block)
-              ? <ul key={i} className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/70">{block.map((item) => <li key={item}>{item}</li>)}</ul>
-              : <p key={i} className="mt-3 text-sm leading-relaxed text-white/70">{block}</p>)}
-          </section>
-        ))}
-
-        <nav className="mt-12 flex flex-wrap gap-5 text-sm text-white/50">
+    <LegalLayout
+      shellLang="en"
+      icon="/owlog/icon.webp"
+      kicker={<Link to="/owlog" className="underline underline-offset-4 decoration-white/30">Owlog</Link>}
+      title={page.title}
+      updated={page.updated}
+      intro={page.intro}
+      email={doc === 'support' ? EMAIL : undefined}
+      emailSubject="Owlog%20support"
+      sections={page.sections}
+      nav={
+        <nav className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
           {order.filter((key) => key !== doc).map((key) => (
-            <Link key={key} to={`/owlog/${key}`} className="hover:text-white">{documents[key].title}</Link>
+            <Link key={key} to={`/owlog/${key}`} className="py-1 hover:text-white">{documents[key].title}</Link>
           ))}
         </nav>
-      </main>
-    </div>
+      }
+    />
   );
 }

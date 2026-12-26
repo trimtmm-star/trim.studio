@@ -1,7 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
-import { ArrowLeft } from 'lucide-react';
-import MeshBackground from '../components/MeshBackground';
+import LegalLayout from '../components/LegalLayout';
 import { openCookieSettings } from '../components/CookieConsent';
 
 const UPDATED = '2026-11-19';
@@ -111,57 +109,31 @@ export default function PrivacyPage() {
   const t = copy[lang];
 
   return (
-    <div className="relative min-h-screen bg-black text-white">
-      <MeshBackground />
-      <main className="relative z-10 mx-auto max-w-3xl px-6 pt-[max(4rem,calc(env(safe-area-inset-top)+2rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] md:py-24">
-        <div className="mb-10 flex items-center justify-between">
-          <Link to="/" className="inline-flex items-center gap-2 text-sm text-white/50 transition-colors hover:text-white">
-            <ArrowLeft className="h-4 w-4" /> {t.back}
-          </Link>
-          <div className="flex gap-1 rounded-full border border-white/10 p-1">
-            {(['nl', 'en'] as const).map((l) => (
-              <button key={l} onClick={() => setLang(l)}
-                className={`rounded-full px-3 py-1 text-[10px] font-bold uppercase transition-all ${lang === l ? 'bg-white text-black' : 'text-white/40 hover:text-white/60'}`}>
-                {l}
-              </button>
-            ))}
+    <LegalLayout
+      lang={lang}
+      setLang={setLang}
+      title={t.title}
+      updated={`${t.updated}: ${UPDATED}`}
+      sections={t.sections.map((s) => ({ h: s.h, body: s.p }))}
+      after={(s) => s.h.startsWith('5') && (
+        <>
+          <div className="mt-4 overflow-x-auto rounded-xl bg-[#08171c]/85">
+            <table className="w-full text-left text-sm">
+              <thead className="text-white/60">
+                <tr>{t.cookies.head.map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr>
+              </thead>
+              <tbody>
+                {t.cookies.rows.map((r) => (
+                  <tr key={r[0]} className="border-t border-white/15 text-white/80">
+                    {r.map((c, i) => <td key={i} className={`px-3 py-2 ${i === 0 ? 'font-semibold text-white' : ''}`}>{c}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
-        </div>
-
-        <h1 className="text-3xl font-medium tracking-tight md:text-4xl">{t.title}</h1>
-        <p className="mt-2 text-xs uppercase tracking-widest text-white/40">{t.updated}: {UPDATED}</p>
-
-        {t.sections.map((s) => (
-          <section key={s.h} className="mt-10">
-            <h2 className="text-lg font-medium">{s.h}</h2>
-            {s.p.map((p, i) => Array.isArray(p)
-              ? <ul key={i} className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/70">{p.map((li) => <li key={li}>{li}</li>)}</ul>
-              : <p key={i} className="mt-3 text-sm leading-relaxed text-white/70">{p}</p>)}
-            {s.h.startsWith('5') && (
-              <>
-                <div className="mt-4 overflow-x-auto rounded-xl border border-white/10">
-                  <table className="w-full text-left text-xs">
-                    <thead className="bg-white/5 text-white/50">
-                      <tr>{t.cookies.head.map((h) => <th key={h} className="px-3 py-2 font-medium">{h}</th>)}</tr>
-                    </thead>
-                    <tbody>
-                      {t.cookies.rows.map((r) => (
-                        <tr key={r[0]} className="border-t border-white/10 text-white/70">
-                          {r.map((c, i) => <td key={i} className={`px-3 py-2 ${i === 0 ? 'font-mono text-white' : ''}`}>{c}</td>)}
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-                <button type="button" onClick={openCookieSettings}
-                  className="mt-4 rounded-full border border-white/20 px-4 py-2 text-xs font-medium transition-colors hover:bg-white/10">
-                  {t.cookieBtn}
-                </button>
-              </>
-            )}
-          </section>
-        ))}
-      </main>
-    </div>
+          <button type="button" onClick={openCookieSettings} className="mt-4 btn btn-line">{t.cookieBtn}</button>
+        </>
+      )}
+    />
   );
 }
