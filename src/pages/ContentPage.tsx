@@ -17,6 +17,16 @@ function BlockView({ b }: { b: Block; key?: number }) {
         {b.items.map((it) => <li key={it} className="text-white/85 text-base md:text-lg leading-relaxed">{it}</li>)}
       </ul>
     );
+  if (b.type === 'links')
+    return (
+      <ul className="space-y-3">
+        {b.items.map((it) => (
+          <li key={it.to} className="text-white/85 text-base md:text-lg leading-relaxed">
+            <Link to={it.to} className="font-semibold text-white underline underline-offset-4 decoration-white/30 hover:decoration-white">{it.label}</Link>: {it.text}
+          </li>
+        ))}
+      </ul>
+    );
   return (
     <div className="overflow-x-auto rounded-2xl bg-[#08171c]/85">
       <table className="w-full text-left text-sm md:text-base">

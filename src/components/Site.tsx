@@ -144,6 +144,8 @@ export const SiteFooter = ({ lang = 'nl', minimal = false, children }: { lang?: 
             {!minimal && (
               <>
                 <Link to="/pricing" className="py-1 hover:text-white">{t.pricing}</Link>
+                <Link to="/webdesign-gent" className="py-1 hover:text-white">Webdesign Gent</Link>
+                <Link to="/webdesign-evergem" className="py-1 hover:text-white">Webdesign Evergem</Link>
                 <a href={WA} target="_blank" rel="noopener noreferrer" className="py-1 hover:text-white">WhatsApp</a>
               </>
             )}

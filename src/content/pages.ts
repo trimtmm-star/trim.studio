@@ -7,6 +7,7 @@
 export type Block =
   | { type: 'p'; text: string }
   | { type: 'list'; items: string[] }
+  | { type: 'links'; items: { to: string; label: string; text: string }[] }
   | { type: 'table'; head: string[]; rows: string[][] };
 
 export type Section = { h2: string; blocks: Block[] };
@@ -76,6 +77,34 @@ export const PAGES: ContentPage[] = [
         ],
       },
       {
+        h2: 'Wat een site voor jouw zaak moet doen',
+        blocks: [
+          { type: 'p', text: 'Een restaurant heeft andere noden dan een tuinman. Daarom vertrek ik van wat je bezoeker wil doen: reserveren, een offerte vragen, je prijzen bekijken of je meteen bellen. Die actie krijgt de duidelijkste plek op de pagina.' },
+          {
+            type: 'links',
+            items: [
+              { to: '/realisaties/tuinen-piens', label: 'Tuinen Piens', text: 'tuinonderhoud in Gent, met offerteknoppen en de diensten op een rij.' },
+              { to: '/realisaties/a-poppa', label: 'A Poppa', text: 'Italiaans restaurant in Gent, met menu, afhaalmenu en reserveren.' },
+              { to: '/realisaties/detailing-bros', label: 'Detailing Bros', text: 'car detailing in Evergem, met prijzen en een offerteformulier.' },
+              { to: '/realisaties/pizza-truck-herri', label: 'Pizza Truck Herri', text: 'pizzatruck en catering, met aanvragen voor evenementen.' },
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Gevonden worden in je buurt',
+        blocks: [
+          { type: 'p', text: 'Elke pagina krijgt een eigen titel en beschrijving met je activiteit en regio. Elke dienst verdient een eigen pagina, zodat Google weet waarvoor je gevonden wil worden. Daarnaast raad ik een Google Bedrijfsprofiel aan met openingsuren, foto’s en reviews. Een eerste plaats in Google kan niemand garanderen.' },
+          {
+            type: 'links',
+            items: [
+              { to: '/webdesign-gent', label: 'Webdesign in Gent', text: 'voorbeelden van zaken uit de stad.' },
+              { to: '/webdesign-evergem', label: 'Webdesign in Evergem en Eeklo', text: 'dicht bij huis, ten noorden van Gent.' },
+            ],
+          },
+        ],
+      },
+      {
         h2: 'Zo werken we samen',
         blocks: [
           {
@@ -93,11 +122,13 @@ export const PAGES: ContentPage[] = [
     ],
     faq: [
       { q: 'Wat kost een website laten maken?', a: 'Bij mij vanaf €545 voor een website van één pagina, €1.290 tot 5 pagina’s en vanaf €2.350 voor grotere sites met CMS en database. Btw is niet van toepassing.' },
+      { q: 'Hoe lang duurt het?', a: 'Een eenvoudige website is meestal binnen enkele weken klaar. De planning start zodra de briefing en de inhoud binnen zijn. Twee revisierondes zijn inbegrepen.' },
+      { q: 'Wie doet het onderhoud?', a: 'Ik, als je dat wil: Care (€24/maand) of Growth (€54/maand), met hosting, SSL, back-ups en updates. Bij een abonnement zit Growth inbegrepen.' },
       { q: 'Is de website van mij?', a: 'Bij een eenmalige aankoop ben je vanaf dag één eigenaar van de volledige broncode.' },
       { q: 'Werk je alleen in Gent?', a: 'Ik zit in Evergem en werk vooral voor zaken in Gent en Oost-Vlaanderen, maar samenwerken kan in heel Vlaanderen.' },
     ],
-    related: ['/realisaties/tuinen-piens', '/realisaties/detailing-bros', '/blog/wat-kost-een-website-laten-maken', '/pricing'],
-    updated: '2026-11-04',
+    related: ['/webdesign-gent', '/webdesign-evergem', '/blog/wat-kost-een-website-laten-maken', '/pricing'],
+    updated: '2026-12-26',
   },
   {
     path: '/automatisatie',
@@ -199,6 +230,98 @@ export const PAGES: ContentPage[] = [
     updated: '2026-11-04',
   },
 
+  {
+    path: '/webdesign-gent',
+    kind: 'service',
+    title: 'Webdesign Gent: websites voor lokale zaken | ttrim.studio',
+    description: 'Webdesign voor zelfstandigen en kmo’s in Gent. Bekijk wat ik bouwde voor Gentse zaken: een restaurant en een tuinbedrijf. Vanaf €545.',
+    eyebrow: 'Webdesign · Gent',
+    h1: 'Webdesign in Gent',
+    intro: 'Heb je een zaak in Gent en wil je een website die klanten tot actie brengt? Ik ontwerp en bouw ze zelf, vanuit Evergem. Je spreekt dus rechtstreeks met de persoon die je site maakt.',
+    sections: [
+      {
+        h2: 'Gebouwd voor Gentse zaken',
+        blocks: [
+          {
+            type: 'links',
+            items: [
+              { to: '/realisaties/a-poppa', label: 'A Poppa, Vrijdagmarkt', text: 'een Italiaans restaurant. Gasten zien de openingsuren, bekijken het menu en het afhaalmenu, en reserveren.' },
+              { to: '/realisaties/tuinen-piens', label: 'Tuinen Piens', text: 'tuinonderhoud, afsluitingen, snoeiwerk en terrassen. De voor-en-na foto toont meteen het verschil.' },
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Wat een bezoeker uit Gent wil weten',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Wat doe je, en doe je het ook in mijn buurt?',
+              'Wanneer ben je open of bereikbaar?',
+              'Wat kost het ongeveer, of hoe vraag ik een offerte?',
+              'Hebben anderen er goede ervaringen mee?',
+            ],
+          },
+          { type: 'p', text: 'Ik zorg dat die antwoorden snel te vinden zijn, ook op een gsm.' },
+        ],
+      },
+      {
+        h2: 'Prijs',
+        blocks: [{ type: 'p', text: 'Een website van één pagina kost €545, tot 5 pagina’s €1.290 en een grotere site met CMS en database vanaf €2.350. Een abonnement start vanaf €195 opstart. ' + CTA_NOTE }],
+      },
+    ],
+    faq: [
+      { q: 'Werk je alleen voor zaken in Gent?', a: 'Nee. Ik zit in Evergem en werk vooral voor zaken in Gent en Oost-Vlaanderen, maar samenwerken kan in heel Vlaanderen.' },
+      { q: 'Kan ik zelf teksten aanpassen?', a: 'Ja, als je een pakket met CMS kiest (Advanced of Premium).' },
+    ],
+    related: ['/website-laten-maken', '/webdesign-evergem', '/blog/website-laten-maken-gent', '/pricing'],
+    updated: '2026-12-26',
+  },
+  {
+    path: '/webdesign-evergem',
+    kind: 'service',
+    title: 'Webdesign Evergem en Eeklo: website laten maken | ttrim.studio',
+    description: 'Website laten maken in Evergem of Eeklo? Ik zit in Evergem en bouwde onder meer de site van Detailing Bros. Vaste prijzen vanaf €545.',
+    eyebrow: 'Webdesign · Evergem en Eeklo',
+    h1: 'Webdesign in Evergem en Eeklo',
+    intro: 'ttrim.studio is gevestigd in de Schoonstraat in Evergem. Ik ontwerp en bouw websites voor zelfstandigen en kmo’s in Evergem, Eeklo en de dorpen ten noorden van Gent.',
+    sections: [
+      {
+        h2: 'Uit Evergem: Detailing Bros',
+        blocks: [
+          { type: 'p', text: 'Detailing Bros heeft een werkplaats in Evergem en komt ook aan huis in Gent, Eeklo en omstreken. Zo’n werkgebied moet een bezoeker meteen zien. Op de site staat het daarom bovenaan, met een knop voor een offerte en een knop naar de prijzen.' },
+          { type: 'links', items: [{ to: '/realisaties/detailing-bros', label: 'Bekijk de realisatie', text: 'wat ik voor Detailing Bros bouwde.' }] },
+        ],
+      },
+      {
+        h2: 'Voor zaken die bij de klant werken',
+        blocks: [
+          { type: 'p', text: 'Werk je bij klanten thuis of in meerdere gemeenten? Dan zet ik dit duidelijk op je site:' },
+          {
+            type: 'list',
+            items: [
+              'In welke gemeenten je werkt',
+              'Welke diensten je daar aanbiedt',
+              'Wat een verplaatsing kost, als je die aanrekent',
+              'Hoe iemand snel een offerte vraagt of je belt',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Prijs',
+        blocks: [{ type: 'p', text: 'Een website van één pagina kost €545, tot 5 pagina’s €1.290 en een grotere site met CMS en database vanaf €2.350. Een abonnement start vanaf €195 opstart. ' + CTA_NOTE }],
+      },
+    ],
+    faq: [
+      { q: 'Waar ben je gevestigd?', a: 'Schoonstraat 175A, 9940 Evergem.' },
+      { q: 'Werk je ook buiten Evergem en Eeklo?', a: 'Ja, vooral in Gent en Oost-Vlaanderen, en samenwerken kan in heel Vlaanderen.' },
+    ],
+    related: ['/website-laten-maken', '/webdesign-gent', '/pricing'],
+    updated: '2026-12-26',
+  },
+
   // ─── Case studies ────────────────────────────────────────────────────────
   {
     path: '/realisaties/tuinen-piens',
@@ -228,9 +351,30 @@ export const PAGES: ContentPage[] = [
           },
         ],
       },
+      {
+        h2: 'Op de site vandaag',
+        blocks: [
+          { type: 'p', text: 'Een bezoeker met tuinwerk kan er meteen aan de slag:' },
+          {
+            type: 'list',
+            items: [
+              'De diensten bekijken, van onderhoud tot opritten en terrassen',
+              'Bij afsluitingen de materialen vergelijken: hout, composiet en PVC, draad, steenkorven en tuinmuren',
+              'Een offerte aanvragen vanaf de dienst die hij zoekt',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Handig voor jouw zaak?',
+        blocks: [
+          { type: 'p', text: 'Verkoop je werk dat je kan zien? Dan overtuigt een foto van voor en na vaak sneller dan een lange uitleg.' },
+          { type: 'links', items: [{ to: '/webdesign-gent', label: 'Webdesign in Gent', text: 'meer voorbeelden uit de stad.' }] },
+        ],
+      },
     ],
-    related: ['/website-laten-maken', '/realisaties/detailing-bros'],
-    updated: '2026-11-19',
+    related: ['/website-laten-maken', '/webdesign-gent', '/realisaties/detailing-bros'],
+    updated: '2026-12-26',
   },
   {
     path: '/realisaties/detailing-bros',
@@ -260,9 +404,31 @@ export const PAGES: ContentPage[] = [
           },
         ],
       },
+      {
+        h2: 'Op de site vandaag',
+        blocks: [
+          { type: 'p', text: 'Een klant vindt er het antwoord op de vragen die anders per telefoon komen:' },
+          {
+            type: 'list',
+            items: [
+              'Welke behandelingen er zijn: detailing, polijsten, coatings en werk voor wagenparken',
+              'Hoe lang een behandeling ongeveer duurt, in de veelgestelde vragen',
+              'Of de zaak aan huis komt, met die keuze in het contactformulier',
+              'Waar de werkplaats is en welke streek ze bedient',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Handig voor jouw zaak?',
+        blocks: [
+          { type: 'p', text: 'Krijg je telkens dezelfde vragen? Zet de antwoorden op je site. Dan vraagt een klant meteen een offerte met de juiste informatie.' },
+          { type: 'links', items: [{ to: '/webdesign-evergem', label: 'Webdesign in Evergem en Eeklo', text: 'voor zaken in de buurt.' }] },
+        ],
+      },
     ],
-    related: ['/website-laten-maken', '/realisaties/pizza-truck-herri'],
-    updated: '2026-11-04',
+    related: ['/website-laten-maken', '/webdesign-evergem', '/realisaties/pizza-truck-herri'],
+    updated: '2026-12-26',
   },
   {
     path: '/realisaties/pizza-truck-herri',
@@ -292,9 +458,31 @@ export const PAGES: ContentPage[] = [
           },
         ],
       },
+      {
+        h2: 'Op de site vandaag',
+        blocks: [
+          { type: 'p', text: 'De site bedient twee soorten klanten, wie pizza wil bestellen en wie een feest plant:' },
+          {
+            type: 'list',
+            items: [
+              'Het pizzamenu',
+              'Catering en events, van kleine feesten tot bedrijfsevenementen',
+              'Een galerij met sfeerbeelden',
+              'Info over grotere bestellingen: de dag ervoor bestellen, afhalen of laten leveren tegen meerprijs',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Handig voor jouw zaak?',
+        blocks: [
+          { type: 'p', text: 'Heb je twee soorten klanten? Geef elk een eigen weg op je site, zodat niemand moet zoeken.' },
+          { type: 'links', items: [{ to: '/website-laten-maken', label: 'Website laten maken', text: 'zo werken we samen.' }] },
+        ],
+      },
     ],
-    related: ['/website-laten-maken', '/realisaties/a-poppa'],
-    updated: '2026-11-04',
+    related: ['/website-laten-maken', '/realisaties/a-poppa', '/pricing'],
+    updated: '2026-12-26',
   },
   {
     path: '/realisaties/a-poppa',
@@ -323,9 +511,31 @@ export const PAGES: ContentPage[] = [
           },
         ],
       },
+      {
+        h2: 'Op de site vandaag',
+        blocks: [
+          { type: 'p', text: 'Een gast die vanavond wil eten, hoeft niet te zoeken:' },
+          {
+            type: 'list',
+            items: [
+              'Bovenaan staat of het restaurant open is en wanneer het opent',
+              'Het menu en een apart afhaalmenu',
+              'Openingsuren en het adres op de Vrijdagmarkt, met een knop voor de route',
+              'Een galerij die de sfeer van de zaak toont',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Handig voor jouw zaak?',
+        blocks: [
+          { type: 'p', text: 'Heb je een restaurant of winkel? Openingsuren, adres en de knop om te reserveren horen zichtbaar te zijn zonder te zoeken.' },
+          { type: 'links', items: [{ to: '/webdesign-gent', label: 'Webdesign in Gent', text: 'meer voorbeelden uit de stad.' }] },
+        ],
+      },
     ],
-    related: ['/website-laten-maken', '/realisaties/detailing-bros'],
-    updated: '2026-11-04',
+    related: ['/website-laten-maken', '/webdesign-gent', '/realisaties/detailing-bros'],
+    updated: '2026-12-26',
   },
   {
     path: '/realisaties/kantara-international',
@@ -354,9 +564,30 @@ export const PAGES: ContentPage[] = [
           },
         ],
       },
+      {
+        h2: 'Op de site vandaag',
+        blocks: [
+          { type: 'p', text: 'De doelgroep is internationaal, en dat zie je in de opbouw:' },
+          {
+            type: 'list',
+            items: [
+              'De site bestaat in het Engels, Frans en Arabisch',
+              'De diensten staan uitgelegd, onder meer juridisch advies, contractbeheer en openbare aanbestedingen in Afrikaanse landen',
+              'Een bezoeker kan contact opnemen via de contactpagina',
+            ],
+          },
+        ],
+      },
+      {
+        h2: 'Handig voor jouw zaak?',
+        blocks: [
+          { type: 'p', text: 'Werk je met klanten in meerdere landen? Een site in hun taal neemt een eerste drempel weg. Een extra taal kost bij mij €195.' },
+          { type: 'links', items: [{ to: '/website-laten-maken', label: 'Website laten maken', text: 'zo werken we samen.' }] },
+        ],
+      },
     ],
-    related: ['/website-laten-maken', '/automatisatie'],
-    updated: '2026-11-04',
+    related: ['/website-laten-maken', '/automatisatie', '/pricing'],
+    updated: '2026-12-26',
   },
 
   // ─── Articles ────────────────────────────────────────────────────────────
@@ -544,6 +775,8 @@ export const pageByPath = (path: string) => PAGES.find((p) => p.path === path);
 /** Short labels for internal links */
 export const LINK_LABELS: Record<string, string> = {
   '/website-laten-maken': 'Website laten maken',
+  '/webdesign-gent': 'Webdesign in Gent',
+  '/webdesign-evergem': 'Webdesign in Evergem en Eeklo',
   '/automatisatie': 'Automatisatie',
   '/app-laten-ontwikkelen': 'App laten ontwikkelen',
   '/realisaties/tuinen-piens': 'Realisatie: Tuinen Piens',
