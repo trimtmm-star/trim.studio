@@ -5,9 +5,8 @@
 
 import { useState, useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { MessageSquare, Mail, Menu, Plus, X } from 'lucide-react';
-import MeshBackground from './components/MeshBackground';
-import { openCookieSettings } from './components/CookieConsent';
+import { MessageSquare, Mail, Plus } from 'lucide-react';
+import { Backdrop, SiteHeader, SiteFooter, Title, WhatsAppButton, WA, scrollToId } from './components/Site';
 
 // --- i18n ---
 const translations = {
@@ -162,28 +161,7 @@ const HERO_WORK = { img: 'detailingbros', title: 'Detailing Bros', url: 'detaili
 type Lang = keyof typeof translations;
 type Copy = (typeof translations)['nl'];
 
-// --- Smooth scroll utility ---
-// Lazy images/videos can still load during the scroll and shift the target,
-// so check again once the smooth scroll has settled and finish the move.
-const smoothScrollTo = (id: string) => {
-  const el = document.getElementById(id);
-  if (!el) return;
-  el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  window.setTimeout(() => {
-    if (Math.abs(el.getBoundingClientRect().top) > 4) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
-  }, 900);
-};
-
 // --- Primitives ---
-
-const WA = 'https://wa.me/32451130597';
-
-const WhatsAppButton = ({ label, id }: { label: string; id?: string }) => (
-  <a href={WA} target="_blank" rel="noopener noreferrer" id={id} className="btn btn-solid">
-    <MessageSquare className="w-4 h-4" aria-hidden="true" />
-    <span>{label}</span>
-  </a>
-);
 
 // Phones get a floating WhatsApp button once the one in the opening has
 // scrolled away.
@@ -195,52 +173,6 @@ const MobileWhatsApp = ({ label, show }: { label: string; show: boolean }) => (
     </a>
   </div>
 );
-
-const Title = ({ children }: { children: ReactNode }) => (
-  <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.08] text-balance">{children}</h2>
-);
-
-// --- Sections ---
-
-const Navbar = ({ lang, setLang, t, visible, solid }: { lang: Lang; setLang: (l: Lang) => void; t: Copy; visible: boolean; solid: boolean }) => {
-  const [open, setOpen] = useState(false);
-  useEffect(() => { if (!visible) setOpen(false); }, [visible]);
-  const go = (id: string) => { setOpen(false); smoothScrollTo(id); };
-  const links = (cls: string) => (
-    <>
-      <button onClick={() => go('portfolio')} className={cls}>{t.nav.work}</button>
-      <button onClick={() => go('diensten')} className={cls}>{t.nav.services}</button>
-      <Link to="/pricing" onClick={() => setOpen(false)} className={cls}>{t.nav.pricing}</Link>
-      <button onClick={() => go('contact')} className={cls}>{t.nav.contact}</button>
-    </>
-  );
-  return (
-    <nav
-      id="main-nav"
-      inert={!visible}
-      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[transform,background-color] duration-300 ${visible ? '' : '-translate-y-full'} ${solid || open ? 'bg-[#0b242b]/95' : ''}`}
-    >
-      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
-        <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 font-semibold">
-          <img src="/brand/logo.webp" alt="" className="w-11 h-11 object-contain" />
-          <span className="hidden sm:inline">Trim Tahirsylaj</span>
-        </Link>
-        <div className="flex items-center gap-3 md:gap-7">
-          <div className="hidden md:flex items-center gap-7">{links('text-[15px] text-white/80 hover:text-white')}</div>
-          <div className="flex items-center rounded-full border border-white/15 p-1" role="group" aria-label="Taal / Language">
-            {(['nl', 'en'] as const).map((l) => (
-              <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`min-w-9 h-8 rounded-full text-xs font-semibold uppercase ${lang === l ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`}>{l}</button>
-            ))}
-          </div>
-          <button onClick={() => setOpen((v) => !v)} className="md:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/15" aria-label="Menu" aria-expanded={open}>
-            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-          </button>
-        </div>
-      </div>
-      {open && <div className="md:hidden flex flex-col px-6 pb-4">{links('text-left py-3 text-lg border-t border-white/10')}</div>}
-    </nav>
-  );
-};
 
 // Desktop screenshot with the phone version overlapping its corner.
 const Devices = ({ p, eager = false }: { p: { img: string; title: string; video?: boolean }; eager?: boolean }) => (
@@ -265,7 +197,7 @@ const Hero = ({ t }: { t: Copy }) => (
       <p className="mt-5 text-lg text-white/80 max-w-[34rem]">{t.hero.text}</p>
       <div className="mt-8 flex flex-wrap gap-3">
         <WhatsAppButton label={t.cta} id="whatsapp-cta" />
-        <button onClick={() => smoothScrollTo('portfolio')} className="btn btn-line">{t.hero.work}</button>
+        <button onClick={() => scrollToId('portfolio')} className="btn btn-line">{t.hero.work}</button>
       </div>
     </div>
     <figure>
@@ -509,9 +441,7 @@ const Contact = ({ t }: { t: Copy }) => (
 
 export default function App() {
   const [lang, setLang] = useState<Lang>('nl');
-  const [navVisible, setNavVisible] = useState(true);
   const [scrollY, setScrollY] = useState(0);
-  const last = useRef(0);
   const t = translations[lang];
 
   useEffect(() => {
@@ -522,23 +452,16 @@ export default function App() {
   useEffect(() => { document.documentElement.lang = lang; return () => { document.documentElement.lang = 'nl'; }; }, [lang]);
 
   useEffect(() => {
-    const onScroll = () => {
-      const y = window.scrollY;
-      setNavVisible(y < 50 || y < last.current);
-      setScrollY(y);
-      last.current = y;
-    };
+    const onScroll = () => setScrollY(window.scrollY);
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
   return (
     <div className="relative min-h-screen overflow-x-clip text-white selection:bg-brand/30">
-      <MeshBackground />
-      {/* Darkens the animated gradient so text stays readable over it. */}
-      <div className="pointer-events-none absolute inset-0 z-[1] bg-[#061418]/45" />
+      <Backdrop />
 
-      <Navbar lang={lang} setLang={setLang} t={t} visible={navVisible} solid={scrollY > 50} />
+      <SiteHeader lang={lang} setLang={setLang} />
       <MobileWhatsApp label={t.cta} show={scrollY > 500} />
 
       <main className="relative z-10">
@@ -553,20 +476,7 @@ export default function App() {
         <Contact t={t} />
       </main>
 
-      <footer className="relative z-10 border-t border-white/15 pt-10 pb-28 lg:pb-10">
-        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-white/70">
-          <div className="flex items-center gap-4">
-            <img src="/brand/logo.webp" alt="ttrim.studio" className="w-12 h-12 object-contain" />
-            <p>&copy; {new Date().getFullYear()} Trim Tahirsylaj<br />BTW BE1036404220</p>
-          </div>
-          <nav className="flex flex-wrap gap-x-6 gap-y-2">
-            <Link to="/pricing" className="hover:text-white">{t.nav.pricing}</Link>
-            <a href={WA} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
-            <Link to="/privacy" className="hover:text-white">{t.footer}</Link>
-            <button onClick={openCookieSettings} className="hover:text-white">Cookies</button>
-          </nav>
-        </div>
-      </footer>
+      <SiteFooter lang={lang} />
     </div>
   );
 }

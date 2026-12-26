@@ -1,7 +1,6 @@
 import { useEffect } from 'react';
 import { Link, Navigate, useParams } from 'react-router-dom';
-import { Mail } from 'lucide-react';
-import MeshBackground from '../components/MeshBackground';
+import LegalLayout from '../components/LegalLayout';
 
 const EMAIL = 'info@ttrim.studio';
 /** A block is a paragraph, or a bullet list when it's an array. */
@@ -348,48 +347,31 @@ export default function FirstTo10KLegalPage() {
   if (!page) return <Navigate to={`${L.prefix}/${L.order[0]}`} replace />;
 
   return (
-    <div className="relative min-h-screen bg-black text-white" lang={lang}>
-      <MeshBackground />
-      <main className="relative z-10 mx-auto max-w-3xl px-6 pt-[max(4rem,calc(env(safe-area-inset-top)+2rem))] pb-[max(4rem,calc(env(safe-area-inset-bottom)+2rem))] md:py-24">
-        <div className="flex items-center gap-4">
-          <img src="/10k-icon.png" alt="" className="h-14 w-14 rounded-2xl" />
-          <div>
-            <p className="text-xs uppercase tracking-widest text-white/40">First to 10K</p>
-            <h1 className="text-3xl font-medium tracking-tight md:text-4xl">{page.title}</h1>
-            <p className="mt-1 text-xs uppercase tracking-widest text-white/40">{L.updated}</p>
-          </div>
-        </div>
-
-        <nav className="mt-6 flex gap-4 text-xs uppercase tracking-widest text-white/40">
-          {(Object.keys(LANGS) as Lang[]).map((l) => l === lang
-            ? <span key={l} className="text-white">{LANGS[l].label}</span>
-            : <Link key={l} to={counterpart(lang, doc, l)} hrefLang={l} className="hover:text-white">{LANGS[l].label}</Link>)}
-        </nav>
-
-        {page.intro && <p className="mt-10 leading-relaxed text-white/70">{page.intro}</p>}
-
-        {doc === L.order[0] && (
-          <a href={`mailto:${EMAIL}?subject=First%20to%2010K`}
-            className="mt-8 inline-flex items-center gap-3 rounded-2xl bg-white px-6 py-4 font-semibold text-black transition-transform hover:scale-[1.02]">
-            <Mail className="h-5 w-5" /> {EMAIL}
-          </a>
-        )}
-
-        {page.sections.map((section) => (
-          <section key={section.h} className="mt-8 rounded-2xl border border-white/10 bg-white/[0.03] p-6">
-            <h2 className="text-lg font-medium">{section.h}</h2>
-            {section.body.map((block, i) => Array.isArray(block)
-              ? <ul key={i} className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-white/70">{block.map((item) => <li key={item}>{item}</li>)}</ul>
-              : <p key={i} className="mt-3 text-sm leading-relaxed text-white/70">{block}</p>)}
-          </section>
-        ))}
-
-        <nav className="mt-12 flex flex-wrap gap-5 text-sm text-white/50">
-          {L.order.filter((key) => key !== doc).map((key) => (
-            <Link key={key} to={`${L.prefix}/${key}`} className="hover:text-white">{L.docs[key].title}</Link>
-          ))}
-        </nav>
-      </main>
-    </div>
+    <LegalLayout
+      shellLang={lang === 'nl' ? 'nl' : 'en'}
+      htmlLang={lang}
+      icon="/10k-icon.png"
+      kicker="First to 10K"
+      title={page.title}
+      updated={L.updated}
+      intro={page.intro}
+      email={doc === L.order[0] ? EMAIL : undefined}
+      emailSubject="First%20to%2010K"
+      sections={page.sections}
+      nav={
+        <>
+          <nav className="mt-5 flex gap-4 text-sm text-white/70">
+            {(Object.keys(LANGS) as Lang[]).map((l) => l === lang
+              ? <span key={l} className="py-1 font-semibold text-white">{LANGS[l].label}</span>
+              : <Link key={l} to={counterpart(lang, doc, l)} hrefLang={l} className="py-1 hover:text-white">{LANGS[l].label}</Link>)}
+          </nav>
+          <nav className="mt-2 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70">
+            {L.order.filter((key) => key !== doc).map((key) => (
+              <Link key={key} to={`${L.prefix}/${key}`} className="py-1 hover:text-white">{L.docs[key].title}</Link>
+            ))}
+          </nav>
+        </>
+      }
+    />
   );
 }
