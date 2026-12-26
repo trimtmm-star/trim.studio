@@ -3,198 +3,164 @@
 * SPDX-License-Identifier: Apache-2.0
 */
 
-import { useState, useEffect, useRef, type RefObject } from 'react';
+import { useState, useEffect, useRef, type ReactNode, type RefObject } from 'react';
 import { Link } from 'react-router-dom';
-import { motion, AnimatePresence } from 'motion/react';
-import {
-ChevronRight,
-MessageSquare,
-Mail,
-ArrowUpRight,
-Menu,
-X,
-ExternalLink
-} from 'lucide-react';
+import { MessageSquare, Mail, Menu, Plus, X } from 'lucide-react';
 import MeshBackground from './components/MeshBackground';
 import { openCookieSettings } from './components/CookieConsent';
 
 // --- i18n ---
 const translations = {
-en: {
-nav: {
-portfolio: "Works",
-contact: "Get in touch"
-},
-hero: {
-line1: "Trim Tahirsylaj.",
-line2: "Crafted sites. Real apps. Smart automation."
-},
-slogan: "Execution beats ideas.",
-cta: "Start a Conversation",
-portfolio: {
-title: "Selected Works",
-subtitle: "B2B & Digital Partnerships",
-viewProject: "Explore",
-tag: "Selected",
-projects: [
-{
-title: "Tuinen Piens",
-url: "tuinonderhoudgent.be",
-img: "tuinen-piens",
-video: true,
-desc: "Garden maintenance · Ghent",
-tags: ["Development", "SEO"]
-},
-{
-title: "Detailing Bros",
-url: "detailingbros.be",
-img: "detailingbros",
-desc: "Car detailing · Evergem",
-tags: ["Development", "Creative Direction", "B2B"]
-},
-{
-title: "Pizza Truck Herri",
-url: "pizzatruckherri.com",
-img: "pizzatruckherri",
-desc: "Pizza truck & catering",
-tags: ["Digital Strategy", "E-commerce", "Brand"]
-},
-{
-title: "A Poppa",
-url: "apoppa.com",
-img: "apoppa",
-desc: "Italian restaurant · Ghent",
-tags: ["Digital Strategy", "Brand Design", "E-commerce"]
-},
-{
-title: "Kantara International",
-url: "kantara-international.com",
-img: "kantara-international",
-video: true,
-desc: "B2B trade · Europe ↔ Africa",
-tags: ["B2B", "Digital Strategy"]
-}
-]
-},
-apps: {
-title: "App Creator",
-subtitle: "Owlog",
-desc: "Trading journal for iPhone.",
-status: "Out Now",
-type: "Journaling App",
-hint: "Click the icon to open the App Store",
-discover: "Discover Owlog"
-},
-about: {
-title: "Philosophy",
-subtitle: "Technical Strategy",
-heading: "Thoughtful Creation & Strategic Logic.",
-desc: "Dedicated to helping established businesses build sophisticated digital foundations through a blend of technical expertise and strategic insight.",
-end: "I believe a digital presence should be as enduring as the businesses it represents."
-},
-contact: {
-title: "Contact",
-subtitle: "Got a project? Let's talk.",
-getInTouch: "Say hello",
-email: "Email",
-phone: "Phone",
-directChannel: "Direct Channel",
-whatsappDesc: "Swift responses for high-level technical or financial inquiries via WhatsApp."
-},
-finalCta: {
-line1: "Building with Purpose.",
-line2: "In Pursuit of Excellence."
-},
-footer: "Privacy & cookies"
-},
-nl: {
-nav: {
-portfolio: "Werken",
-contact: "Contact opnemen"
-},
-hero: {
-line1: "Trim Tahirsylaj.",
-line2: "Vakkundige sites. Echte apps. Slimme automatisatie."
-},
-slogan: "Executie wint van ideeën.",
-cta: "Start een Gesprek",
-portfolio: {
-title: "Geselecteerd Werk",
-subtitle: "B2B & Digitale Partnerschappen",
-viewProject: "Ontdekken",
-tag: "Geselecteerd",
-projects: [
-{
-title: "Tuinen Piens",
-url: "tuinonderhoudgent.be",
-img: "tuinen-piens",
-video: true,
-desc: "Tuinonderhoud · Gent",
-tags: ["Ontwikkeling", "SEO"]
-},
-{
-title: "Detailing Bros",
-url: "detailingbros.be",
-img: "detailingbros",
-desc: "Car detailing · Evergem",
-tags: ["Ontwikkeling", "Creatieve Directie", "B2B"]
-},
-{
-title: "Pizza Truck Herri",
-url: "pizzatruckherri.com",
-img: "pizzatruckherri",
-desc: "Pizzatruck & catering",
-tags: ["Digitale Strategie", "E-commerce", "Merk"]
-},
-{
-title: "A Poppa",
-url: "apoppa.com",
-img: "apoppa",
-desc: "Italiaans restaurant · Gent",
-tags: ["Digitale Strategie", "Merkontwerp", "E-commerce"]
-},
-{
-title: "Kantara International",
-url: "kantara-international.com",
-img: "kantara-international",
-video: true,
-desc: "B2B handel · Europa ↔ Afrika",
-tags: ["B2B", "Digitale Strategie"]
-}
-]
-},
-apps: {
-title: "App Maker",
-subtitle: "Owlog",
-desc: "Trading journal voor iPhone.",
-status: "Nu Uit",
-type: "Journaling App",
-hint: "Klik op het icoon om de App Store te openen",
-discover: "Ontdek Owlog"
-},
-about: {
-title: "Filosofie",
-subtitle: "Technische Strategie",
-heading: "Doordachte Creatie & Strategische Logica.",
-desc: "Toegewijd aan het helpen van gevestigde bedrijven bij het bouwen van verfijnde digitale fundamenten door een mix van technische expertise en strategisch inzicht.",
-end: "Ik geloof dat een digitale aanwezigheid net zo duurzaam moet zijn als de bedrijven die het vertegenwoordigt."
-},
-contact: {
-title: "Contact",
-subtitle: "Een project in gedachten? Laten we praten.",
-getInTouch: "Zeg hallo",
-email: "E-mail",
-phone: "Telefoon",
-directChannel: "Direct Kanaal",
-whatsappDesc: "Snelle reacties voor technische of financiële vragen op hoog niveau via WhatsApp."
-},
-finalCta: {
-line1: "Bouwen met Doel.",
-line2: "Op Zoek naar Uitmuntendheid."
-},
-footer: "Privacy & cookies"
-}
+  nl: {
+    nav: { work: 'Werk', services: 'Diensten', pricing: 'Prijzen', contact: 'Contact' },
+    cta: 'Stuur een WhatsApp',
+    hero: {
+      title: 'Websites, apps en automatisatie voor je zaak.',
+      text: 'Ik ontwerp en bouw ze zelf, vanuit Evergem, voor zelfstandigen en kmo’s in Gent en Oost-Vlaanderen.',
+      work: 'Bekijk mijn werk',
+      caption: 'Detailing Bros, car detailing in Evergem',
+    },
+    work: {
+      title: 'Sites die nu online staan',
+      visit: 'Bezoek de site',
+      story: 'Wat ik bouwde',
+      items: {
+        'tuinen-piens': 'Tuinonderhoud in Gent. De voor-en-na foto verandert terwijl je scrolt.',
+        pizzatruckherri: 'Pizzatruck en catering, met offerteaanvraag voor evenementen.',
+        apoppa: 'Italiaans restaurant in Gent, met menu, afhaal en reservaties.',
+        'kantara-international': 'B2B-handel tussen Europa en Afrika.',
+      } as Record<string, string>,
+    },
+    services: {
+      title: 'Wat ik voor je bouw',
+      items: [
+        { to: '/website-laten-maken', title: 'Website laten maken', text: 'Een ontwerp op maat, vlot op gsm en computer, met contactformulier of WhatsApp-knop.', price: 'Vanaf €545' },
+        { to: '/automatisatie', title: 'Automatisatie', text: 'Formulieren, e-mail, agenda en CRM werken vanzelf samen. Je typt niets meer over.', price: 'Vanaf €575' },
+        { to: '/app-laten-ontwikkelen', title: 'App laten ontwikkelen', text: 'Een iPhone-app van idee tot App Store, inclusief de goedkeuring door Apple.', price: 'Offerte op maat' },
+      ],
+    },
+    prices: {
+      title: 'Wat een website kost',
+      once: 'Eenmalig kopen',
+      sub: 'Abonnement',
+      onceNote: 'Je bent vanaf dag één eigenaar van de volledige code.',
+      subNote: 'Lagere opstartprijs. Het Growth-onderhoud zit in het maandbedrag.',
+      month: 'per maand',
+      start: 'bij de start, dan',
+      from: 'vanaf',
+      packages: ['1 pagina', 'Tot 5 pagina’s', '5+ pagina’s met CMS en database'],
+      vat: 'Btw niet van toepassing (vrijstellingsregeling kleine onderneming). Premium is een richtprijs.',
+      all: 'Alle prijzen en opties',
+    },
+    steps: {
+      title: 'Zo werken we samen',
+      items: [
+        ['Kennismaking', 'Je vertelt wat je zaak doet en wie je klanten zijn.'],
+        ['Offerte', 'Een duidelijke prijs vooraf, zonder verrassingen.'],
+        ['Ontwerp en bouw', 'Je ziet de site groeien en geeft feedback.'],
+        ['Lancering', 'De site gaat online op je eigen domeinnaam.'],
+        ['Onderhoud', 'Met Care of Growth blijft alles veilig en up-to-date.'],
+      ],
+    },
+    apps: { title: 'Owlog, mijn eigen app', desc: 'Een trading journal voor iPhone. Nu in de App Store.', discover: 'Ontdek Owlog', store: 'Open in de App Store' },
+    faq: {
+      title: 'Vaak gevraagd',
+      items: [
+        ['Is de website van mij?', 'Bij een eenmalige aankoop wel, volledig vanaf dag 1. Bij een abonnement krijg je een gebruiksrecht met de mogelijkheid om de website later over te nemen.'],
+        ['Hoe lang duurt het?', 'Een eenvoudige website is meestal binnen enkele weken klaar. De planning start zodra de briefing en de inhoud binnen zijn.'],
+        ['Doe je ook onderhoud en hosting?', 'Ja, via Care (€24 per maand) of Growth (€54 per maand). Bij een abonnement zit Growth inbegrepen.'],
+        ['Werk je alleen in Gent?', 'Ik zit in Evergem en werk vooral voor zaken in Gent en Oost-Vlaanderen, maar samenwerken kan in heel Vlaanderen.'],
+      ],
+    },
+    about: {
+      title: 'Je praat met wie je site bouwt.',
+      text: 'Ik ben Trim Tahirsylaj. Van het eerste gesprek tot de oplevering werk je rechtstreeks met mij.',
+      slogan: 'Executie wint van ideeën.',
+    },
+    contact: { title: 'Een project in gedachten? Laten we praten.' },
+    footer: 'Privacy & cookies',
+  },
+  en: {
+    nav: { work: 'Work', services: 'Services', pricing: 'Pricing', contact: 'Contact' },
+    cta: 'Send a WhatsApp',
+    hero: {
+      title: 'Websites, apps and automation for your business.',
+      text: 'I design and build them myself, from Evergem, for independents and small businesses in Ghent and East Flanders.',
+      work: 'See my work',
+      caption: 'Detailing Bros, car detailing in Evergem',
+    },
+    work: {
+      title: 'Sites that are live now',
+      visit: 'Visit the site',
+      story: 'What I built',
+      items: {
+        'tuinen-piens': 'Garden maintenance in Ghent. The before and after photo changes as you scroll.',
+        pizzatruckherri: 'Pizza truck and catering, with quote requests for events.',
+        apoppa: 'Italian restaurant in Ghent, with menu, takeaway and bookings.',
+        'kantara-international': 'B2B trade between Europe and Africa.',
+      } as Record<string, string>,
+    },
+    services: {
+      title: 'What I build for you',
+      items: [
+        { to: '/website-laten-maken', title: 'Websites', text: 'A custom design that works well on phone and computer, with a contact form or WhatsApp button.', price: 'From €545' },
+        { to: '/automatisatie', title: 'Automation', text: 'Forms, email, calendar and CRM work together on their own. No more retyping.', price: 'From €575' },
+        { to: '/app-laten-ontwikkelen', title: 'iPhone apps', text: 'An iPhone app from idea to App Store, including Apple’s review.', price: 'Custom quote' },
+      ],
+    },
+    prices: {
+      title: 'What a website costs',
+      once: 'Buy once',
+      sub: 'Subscription',
+      onceNote: 'You own the full source code from day one.',
+      subNote: 'Lower starting price. Growth maintenance is included in the monthly fee.',
+      month: 'per month',
+      start: 'to start, then',
+      from: 'from',
+      packages: ['1 page', 'Up to 5 pages', '5+ pages with CMS and database'],
+      vat: 'VAT not applicable (Belgian small business exemption). The Premium price is indicative.',
+      all: 'All prices and options',
+    },
+    steps: {
+      title: 'How we work together',
+      items: [
+        ['Introduction', 'You tell me what your business does and who your customers are.'],
+        ['Quote', 'A clear price up front, without surprises.'],
+        ['Design and build', 'You see the site grow and give feedback.'],
+        ['Launch', 'The site goes online on your own domain name.'],
+        ['Maintenance', 'With Care or Growth everything stays safe and up to date.'],
+      ],
+    },
+    apps: { title: 'Owlog, my own app', desc: 'A trading journal for iPhone. Out now in the App Store.', discover: 'Discover Owlog', store: 'Open in the App Store' },
+    faq: {
+      title: 'Common questions',
+      items: [
+        ['Is the website mine?', 'With a one-time purchase, yes, fully from day one. With a subscription you get a right of use, with the option to take the site over later.'],
+        ['How long does it take?', 'A simple website is usually ready within a few weeks. Planning starts once the briefing and content are in.'],
+        ['Do you also do maintenance and hosting?', 'Yes, with Care (€24 per month) or Growth (€54 per month). A subscription includes Growth.'],
+        ['Do you only work in Ghent?', 'I am based in Evergem and mostly work for businesses in Ghent and East Flanders, but we can work together anywhere in Flanders.'],
+      ],
+    },
+    about: {
+      title: 'You talk to the person who builds your site.',
+      text: 'I am Trim Tahirsylaj. From the first talk to delivery you work directly with me.',
+      slogan: 'Execution beats ideas.',
+    },
+    contact: { title: 'Got a project? Let’s talk.' },
+    footer: 'Privacy & cookies',
+  },
 };
+
+const WORK = [
+  { img: 'tuinen-piens', title: 'Tuinen Piens', url: 'tuinonderhoudgent.be', video: true, story: '/realisaties/tuinen-piens' },
+  { img: 'pizzatruckherri', title: 'Pizza Truck Herri', url: 'pizzatruckherri.com', story: '/realisaties/pizza-truck-herri' },
+  { img: 'apoppa', title: 'A Poppa', url: 'apoppa.com', story: '/realisaties/a-poppa' },
+  { img: 'kantara-international', title: 'Kantara International', url: 'kantara-international.com', video: true, story: '/realisaties/kantara-international' },
+];
+const HERO_WORK = { img: 'detailingbros', title: 'Detailing Bros', url: 'detailingbros.be', story: '/realisaties/detailing-bros' };
+
+type Lang = keyof typeof translations;
+type Copy = (typeof translations)['nl'];
 
 // --- Smooth scroll utility ---
 // Lazy images/videos can still load during the scroll and shift the target,
@@ -210,185 +176,108 @@ const smoothScrollTo = (id: string) => {
 
 // --- Primitives ---
 
-const LogoMark = ({ className = "" }: { className?: string }) => (
-<div className={`flex items-center gap-6 ${className}`}>
-<div className="relative w-24 h-24 md:w-32 md:h-32 flex items-center justify-center">
-<img
-src="/brand/logo.webp"
-alt="Trim Tahirsylaj Logo"
-className="w-full h-full object-contain"
-referrerPolicy="no-referrer"
-/>
-</div>
-</div>
+const WA = 'https://wa.me/32451130597';
+
+const WhatsAppButton = ({ label, id }: { label: string; id?: string }) => (
+  <a href={WA} target="_blank" rel="noopener noreferrer" id={id} className="btn btn-solid">
+    <MessageSquare className="w-4 h-4" aria-hidden="true" />
+    <span>{label}</span>
+  </a>
 );
 
-const WhatsAppButton = ({ label, full = false }: { label: string; full?: boolean }) => (
-<a
-href="https://wa.me/32451130597"
-target="_blank"
-rel="noopener noreferrer"
-className={`group inline-flex items-center justify-center gap-2 rounded-full bg-white text-black font-medium text-sm px-6 py-3.5 transition-all hover:bg-white/90 active:scale-[0.98] ${full ? 'w-full' : ''}`}
-id="whatsapp-cta"
->
-<MessageSquare className="w-4 h-4 fill-black/20" />
-<span>{label}</span>
-<ChevronRight className="w-4 h-4 transition-transform group-hover:translate-x-1" />
-</a>
+// Phones get a floating WhatsApp button once the one in the opening has
+// scrolled away.
+const MobileWhatsApp = ({ label, show }: { label: string; show: boolean }) => (
+  <div className={`lg:hidden fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pointer-events-none transition-opacity duration-300 ${show ? 'opacity-100' : 'opacity-0 invisible'}`}>
+    <a href={WA} target="_blank" rel="noopener noreferrer" className="pointer-events-auto btn btn-solid shadow-2xl shadow-black/50">
+      <MessageSquare className="w-4 h-4" aria-hidden="true" />
+      <span>{label}</span>
+    </a>
+  </div>
 );
 
-// Phones and tablets don't get the WhatsApp button in the top bar, so keep
-// one floating at the bottom of the screen.
-const MobileWhatsApp = ({ label }: { label: string }) => (
-<div className="lg:hidden fixed inset-x-0 bottom-0 z-40 flex justify-center px-4 pb-[calc(env(safe-area-inset-bottom)+1rem)] pointer-events-none opacity-0 animate-[fadein_0.6s_ease_0.8s_forwards]">
-<a
-href="https://wa.me/32451130597"
-target="_blank"
-rel="noopener noreferrer"
-className="pointer-events-auto inline-flex items-center justify-center gap-2 rounded-full bg-white text-black font-semibold text-sm px-6 py-3.5 shadow-2xl shadow-black/50 active:scale-[0.97] transition-transform"
->
-<MessageSquare className="w-4 h-4 fill-black/20" />
-<span>{label}</span>
-<ChevronRight className="w-4 h-4" />
-</a>
-</div>
+const Title = ({ children }: { children: ReactNode }) => (
+  <h2 className="text-3xl md:text-5xl font-bold tracking-tight leading-[1.08] text-balance">{children}</h2>
 );
-
-const SectionEyebrow = ({ label, tag }: { label: string; tag?: string }) => (
-<div className="flex items-center justify-center md:justify-start gap-2 mb-4">
-<span className="w-1.5 h-1.5 rounded-full bg-white" />
-<span className="text-xs uppercase tracking-widest text-white/50">{label}</span>
-{tag && (
-<span className="px-2 py-0.5 rounded-full border border-white/10 text-[10px] text-white/50 font-medium">
-{tag}
-</span>
-)}
-</div>
-);
-
-const headlineGradientStyle = {
-backgroundImage: 'linear-gradient(to right, #091020 0%, #0B2551 12.5%, #A4F4FD 32.5%, #00d2ff 50%, #0B2551 67.5%, #091020 87.5%, #091020 100%)',
-backgroundSize: '200% auto',
-WebkitBackgroundClip: 'text',
-backgroundClip: 'text',
-color: 'transparent',
-WebkitTextFillColor: 'transparent',
-filter: 'url(#c3-noise)'
-};
 
 // --- Sections ---
 
-const Navbar = ({ lang, setLang, t, visible }: { lang: 'en' | 'nl', setLang: (l: 'en' | 'nl') => void, t: any, visible: boolean }) => {
-const [mobileOpen, setMobileOpen] = useState(false);
-
-useEffect(() => {
-if (!visible) setMobileOpen(false);
-}, [visible]);
-
-const handleMobileNav = (id: string) => {
-setMobileOpen(false);
-smoothScrollTo(id);
+const Navbar = ({ lang, setLang, t, visible, solid }: { lang: Lang; setLang: (l: Lang) => void; t: Copy; visible: boolean; solid: boolean }) => {
+  const [open, setOpen] = useState(false);
+  useEffect(() => { if (!visible) setOpen(false); }, [visible]);
+  const go = (id: string) => { setOpen(false); smoothScrollTo(id); };
+  const links = (cls: string) => (
+    <>
+      <button onClick={() => go('portfolio')} className={cls}>{t.nav.work}</button>
+      <button onClick={() => go('diensten')} className={cls}>{t.nav.services}</button>
+      <Link to="/pricing" onClick={() => setOpen(false)} className={cls}>{t.nav.pricing}</Link>
+      <button onClick={() => go('contact')} className={cls}>{t.nav.contact}</button>
+    </>
+  );
+  return (
+    <nav
+      id="main-nav"
+      inert={!visible}
+      className={`fixed top-0 inset-x-0 z-50 pt-[env(safe-area-inset-top)] transition-[transform,background-color] duration-300 ${visible ? '' : '-translate-y-full'} ${solid || open ? 'bg-[#0b242b]/95' : ''}`}
+    >
+      <div className="max-w-6xl mx-auto px-6 h-20 flex items-center justify-between gap-4">
+        <Link to="/" onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })} className="flex items-center gap-3 font-semibold">
+          <img src="/brand/logo.webp" alt="" className="w-11 h-11 object-contain" />
+          <span className="hidden sm:inline">Trim Tahirsylaj</span>
+        </Link>
+        <div className="flex items-center gap-3 md:gap-7">
+          <div className="hidden md:flex items-center gap-7">{links('text-[15px] text-white/80 hover:text-white')}</div>
+          <div className="flex items-center rounded-full border border-white/15 p-1" role="group" aria-label="Taal / Language">
+            {(['nl', 'en'] as const).map((l) => (
+              <button key={l} onClick={() => setLang(l)} aria-pressed={lang === l} className={`min-w-9 h-8 rounded-full text-xs font-semibold uppercase ${lang === l ? 'bg-white text-black' : 'text-white/70 hover:text-white'}`}>{l}</button>
+            ))}
+          </div>
+          <button onClick={() => setOpen((v) => !v)} className="md:hidden flex items-center justify-center w-10 h-10 rounded-full border border-white/15" aria-label="Menu" aria-expanded={open}>
+            {open ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+          </button>
+        </div>
+      </div>
+      {open && <div className="md:hidden flex flex-col px-6 pb-4">{links('text-left py-3 text-lg border-t border-white/10')}</div>}
+    </nav>
+  );
 };
 
-return (
-<AnimatePresence>
-{visible && (
-<motion.nav
-initial={{ opacity: 0, y: -20 }}
-animate={{ opacity: 1, y: 0 }}
-exit={{ opacity: 0, y: -20 }}
-transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-className="fixed top-0 left-0 right-0 z-50 pt-[calc(env(safe-area-inset-top)+1rem)] pb-4 md:pt-6 md:pb-0 bg-gradient-to-b from-[#163f48] via-[#163f48]/80 to-transparent md:bg-none"
-id="main-nav"
->
-<div className="max-w-6xl mx-auto px-6 flex items-center justify-between">
-<LogoMark />
-
-<div className="flex items-center gap-4 md:gap-8">
-<div className="flex items-center bg-white/5 border border-white/10 rounded-full p-1 h-10">
-{(['nl', 'en'] as const).map((l) => (
-<button
-key={l}
-onClick={() => setLang(l)}
-className={`px-3 py-1 rounded-full text-[10px] font-bold uppercase transition-all ${lang === l ? 'bg-white text-black shadow-lg scale-105' : 'text-white/40 hover:text-white/60'}`}
->
-{l}
-</button>
-))}
-</div>
-
-<div className="hidden md:flex gap-8 items-center bg-white/[0.03] backdrop-blur-md border border-white/5 px-6 py-2 rounded-full">
-<button onClick={() => smoothScrollTo('portfolio')} className="text-white/70 text-xs font-semibold uppercase tracking-widest hover:text-white transition-colors">{t.nav.portfolio}</button>
-<Link to="/pricing" className="text-white/70 text-xs font-semibold uppercase tracking-widest hover:text-white transition-colors">
-  Pricing
-</Link>
-<button onClick={() => smoothScrollTo('contact')} className="text-white/70 text-xs font-semibold uppercase tracking-widest hover:text-white transition-colors">{t.nav.contact}</button>
-</div>
-
-<div className="hidden lg:block">
-<WhatsAppButton label={t.cta} />
-</div>
-
-<button
-onClick={() => setMobileOpen((v) => !v)}
-className="md:hidden flex items-center justify-center w-10 h-10 rounded-full bg-white/5 border border-white/10 text-white"
-aria-label="Menu"
-aria-expanded={mobileOpen}
->
-{mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
-</button>
-</div>
-</div>
-
-<AnimatePresence>
-{mobileOpen && (
-<motion.div
-initial={{ opacity: 0, y: -10 }}
-animate={{ opacity: 1, y: 0 }}
-exit={{ opacity: 0, y: -10 }}
-transition={{ duration: 0.25 }}
-className="md:hidden mx-6 mt-3 bg-[#0a0c10] border border-white/15 rounded-2xl overflow-hidden shadow-2xl shadow-black/50"
->
-<button onClick={() => handleMobileNav('portfolio')} className="w-full text-left px-6 py-4 text-white text-sm font-semibold uppercase tracking-widest hover:bg-white/10 transition-colors border-b border-white/10">{t.nav.portfolio}</button>
-<Link to="/pricing" onClick={() => setMobileOpen(false)} className="block px-6 py-4 text-white text-sm font-semibold uppercase tracking-widest hover:bg-white/10 transition-colors border-b border-white/10">
-Pricing
-</Link>
-<button onClick={() => handleMobileNav('contact')} className="w-full text-left px-6 py-4 text-white text-sm font-semibold uppercase tracking-widest hover:bg-white/10 transition-colors">{t.nav.contact}</button>
-</motion.div>
-)}
-</AnimatePresence>
-</motion.nav>
-)}
-</AnimatePresence>
+// Desktop screenshot with the phone version overlapping its corner.
+const Devices = ({ p, eager = false }: { p: { img: string; title: string; video?: boolean }; eager?: boolean }) => (
+  <div className="relative pr-[7%] pb-[6%]">
+    <div className="aspect-[16/10] overflow-hidden rounded-xl md:rounded-2xl border border-white/15 bg-black/40 shadow-2xl shadow-black/50">
+      {p.video
+        ? <LoopVideo src={`/work/${p.img}.mp4`} poster={`/work/${p.img}.webp`} className="w-full h-full object-cover object-top" />
+        : <img src={`/work/${p.img}.webp`} alt={p.title} loading={eager ? 'eager' : 'lazy'} className="w-full h-full object-cover object-top" />}
+    </div>
+    <div className="absolute right-0 bottom-0 w-[22%] overflow-hidden rounded-[0.9rem] md:rounded-[1.6rem] border-[3px] border-white/20 bg-black shadow-2xl shadow-black/70">
+      {p.video
+        ? <LoopVideo src={`/work/${p.img}-m.mp4`} poster={`/work/${p.img}-m.webp`} className="w-full aspect-[390/844] object-cover object-top" />
+        : <img src={`/work/${p.img}-m.webp`} alt="" loading={eager ? 'eager' : 'lazy'} className="w-full aspect-[390/844] object-cover object-top" />}
+    </div>
+  </div>
 );
-};
 
-const Hero = ({ t }: { t: any }) => {
-return (
-<section className="relative z-10 pt-16 md:pt-28 pb-16 md:pb-24 text-center flex flex-col items-center px-6" id="hero-section">
-<motion.h1
-initial={{ y: 24 }}
-animate={{ y: 0 }}
-transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-className="text-6xl md:text-[9rem] font-black tracking-tighter leading-[1.02] pb-4"
-id="hero-headline"
->
-<span className="block text-white">{t.hero.line1}</span>
-<span className="block mt-6 text-4xl md:text-7xl leading-[1.1] tracking-tight animate-shiny" style={headlineGradientStyle}>{t.hero.line2.split(". ").map((s: string, i: number, a: string[]) => <span key={i} className="block">{s}{i < a.length - 1 ? "." : ""}</span>)}</span>
-</motion.h1>
-
-<motion.button
-initial={{ opacity: 0 }}
-animate={{ opacity: 1 }}
-transition={{ delay: 0.9, duration: 0.8 }}
-onClick={() => smoothScrollTo('portfolio')}
-className="mt-10 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.3em] text-white/50 hover:text-white transition-colors"
->
-{t.nav.portfolio} <ChevronRight className="w-4 h-4 rotate-90" />
-</motion.button>
-</section>
+const Hero = ({ t }: { t: Copy }) => (
+  <section id="hero-section" className="max-w-6xl mx-auto px-6 pt-28 md:pt-32 pb-16 md:pb-24 grid lg:grid-cols-[5fr_6fr] gap-12 lg:gap-14 items-center lg:min-h-[min(100svh,820px)]">
+    <div>
+      <h1 id="hero-headline" className="text-[2.15rem] leading-[1.08] md:text-6xl font-extrabold tracking-tight text-balance">{t.hero.title}</h1>
+      <p className="mt-5 text-lg text-white/80 max-w-[34rem]">{t.hero.text}</p>
+      <div className="mt-8 flex flex-wrap gap-3">
+        <WhatsAppButton label={t.cta} id="whatsapp-cta" />
+        <button onClick={() => smoothScrollTo('portfolio')} className="btn btn-line">{t.hero.work}</button>
+      </div>
+    </div>
+    <figure>
+      <a href={`https://${HERO_WORK.url}`} target="_blank" rel="noopener noreferrer" className="block">
+        <Devices p={HERO_WORK} eager />
+      </a>
+      <figcaption className="mt-3 text-sm text-white/70">
+        <Link to={HERO_WORK.story} className="underline underline-offset-4 decoration-white/30 hover:text-white">{t.hero.caption}</Link>
+      </figcaption>
+    </figure>
+  </section>
 );
-};
 
 // Muted looping clip of a client's hero; the screenshot is the poster, and
 // reduced-motion users just get the still. Playback is driven by the card.
@@ -429,242 +318,255 @@ return () => { near.disconnect(); io.disconnect(); main.removeEventListener('tim
 }, [card]);
 };
 
-// One project: big browser shot with the phone version overlapping it.
-const ProjectShowcase = ({ p, i, t }: { p: any; i: number; t: any; key?: string }) => {
-const flip = i % 2 === 1;
-const card = useRef<HTMLAnchorElement>(null);
-useSyncedVideos(card);
-return (
-<motion.a
-ref={card}
-href={`https://${p.url}`}
-target="_blank"
-rel="noopener noreferrer"
-initial={{ opacity: 0, y: 40 }}
-whileInView={{ opacity: 1, y: 0 }}
-viewport={{ once: true, margin: "-80px" }}
-transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-className="group block"
->
-<div className={`relative ${flip ? 'md:pl-24' : 'md:pr-24'} pb-10 md:pb-0`}>
-<div className="rounded-2xl md:rounded-3xl overflow-hidden border border-white/10 bg-white/5 shadow-2xl shadow-black/60">
-<div className="flex items-center gap-1.5 px-4 h-8 bg-black/60 border-b border-white/10">
-<span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-<span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-<span className="w-2.5 h-2.5 rounded-full bg-white/20" />
-<span className="ml-3 text-[10px] text-white/40 tracking-wide">{p.url}</span>
-</div>
-<div className="aspect-[16/10] overflow-hidden">
-{p.video
-? <LoopVideo src={`/work/${p.img}.mp4`} poster={`/work/${p.img}.webp`} className="w-full h-full object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />
-: <img src={`/work/${p.img}.webp`} alt={p.title} loading="lazy" className="w-full h-full object-cover object-top transition-transform duration-[1.2s] ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.04]" />}
-</div>
-</div>
-<div className={`absolute bottom-0 ${flip ? 'left-4 md:left-0' : 'right-4 md:right-0'} md:bottom-[-2.5rem] w-[28%] md:w-[19%] rounded-[1.4rem] md:rounded-[2rem] overflow-hidden border-[3px] border-white/15 bg-black shadow-2xl shadow-black/70 transition-transform duration-700 group-hover:-translate-y-2`}>
-{p.video
-? <LoopVideo src={`/work/${p.img}-m.mp4`} poster={`/work/${p.img}-m.webp`} className="w-full aspect-[390/844] object-cover object-top" />
-: <img src={`/work/${p.img}-m.webp`} alt="" loading="lazy" className="w-full aspect-[390/844] object-cover object-top" />}
-</div>
-</div>
-<div className={`mt-6 md:mt-12 flex items-end justify-between gap-6 ${flip ? 'md:pl-24' : 'md:pr-24'}`}>
-<div>
-<h3 className="text-3xl md:text-5xl font-bold tracking-tight">{p.title}</h3>
-<p className="mt-2 text-white/40 text-sm md:text-base">{p.desc}</p>
-</div>
-<span className="shrink-0 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white/50 group-hover:text-white transition-colors">
-{t.portfolio.viewProject} <ArrowUpRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
-</span>
-</div>
-</motion.a>
+const ProjectLinks = ({ p, t }: { p: (typeof WORK)[number]; t: Copy }) => (
+  <div className="mt-3 flex flex-wrap gap-x-5 text-[15px] font-medium">
+    <a href={`https://${p.url}`} target="_blank" rel="noopener noreferrer" className="py-1 underline underline-offset-4 decoration-white/40 hover:decoration-white">{t.work.visit}<span className="sr-only">: {p.title}</span></a>
+    <Link to={p.story} className="py-1 text-white/70 hover:text-white">{t.work.story}<span className="sr-only">: {p.title}</span></Link>
+  </div>
 );
+
+// The first project is shown large, the others side by side.
+const Portfolio = ({ t }: { t: Copy }) => {
+  const [first, ...rest] = WORK;
+  const firstRef = useRef<HTMLElement>(null);
+  const gridRef = useRef<HTMLDivElement>(null);
+  useSyncedVideos(firstRef);
+  useSyncedVideos(gridRef);
+  return (
+    <section id="portfolio" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <Title>{t.work.title}</Title>
+      <article ref={firstRef} className="mt-10 grid lg:grid-cols-[2fr_1fr] gap-6 lg:gap-10 items-end">
+        <Devices p={first} />
+        <div className="lg:pb-8">
+          <h3 className="text-2xl md:text-3xl font-bold tracking-tight">{first.title}</h3>
+          <p className="mt-2 text-white/75">{t.work.items[first.img]}</p>
+          <ProjectLinks p={first} t={t} />
+        </div>
+      </article>
+      <div ref={gridRef} className="mt-14 grid md:grid-cols-3 gap-10 md:gap-6">
+        {rest.map((p) => (
+          <article key={p.img}>
+            <div className="aspect-[16/10] overflow-hidden rounded-xl border border-white/15 bg-black/40">
+              {p.video
+                ? <LoopVideo src={`/work/${p.img}.mp4`} poster={`/work/${p.img}.webp`} className="w-full h-full object-cover object-top" />
+                : <img src={`/work/${p.img}.webp`} alt={p.title} loading="lazy" className="w-full h-full object-cover object-top" />}
+            </div>
+            <h3 className="mt-4 text-xl font-bold tracking-tight">{p.title}</h3>
+            <p className="mt-1 text-white/75 text-[15px]">{t.work.items[p.img]}</p>
+            <ProjectLinks p={p} t={t} />
+          </article>
+        ))}
+      </div>
+    </section>
+  );
 };
 
-const Portfolio = ({ t }: { t: any }) => {
-return (
-<section className="max-w-6xl mx-auto px-6 py-16 md:py-24 relative z-10" id="portfolio">
-<div className="mb-16 md:mb-24 text-center md:text-left">
-<SectionEyebrow label={t.nav.portfolio} tag={t.portfolio.tag} />
-<h2 className="text-4xl md:text-6xl font-bold tracking-tight">{t.portfolio.title}</h2>
-</div>
-<div className="flex flex-col gap-28 md:gap-44">
-{t.portfolio.projects.map((p: any, i: number) => (
-<ProjectShowcase key={p.url} p={p} i={i} t={t} />
-))}
-</div>
-</section>
+const Services = ({ t }: { t: Copy }) => (
+  <section id="diensten" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
+    <Title>{t.services.title}</Title>
+    <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+      {t.services.items.map((sv) => (
+        <Link key={sv.to} to={sv.to} className="group grid md:grid-cols-[4fr_5fr_2fr] gap-2 md:gap-8 py-7 md:items-baseline">
+          <h3 className="text-2xl md:text-3xl font-bold tracking-tight group-hover:underline underline-offset-4">{sv.title}</h3>
+          <p className="text-white/75">{sv.text}</p>
+          <p className="font-semibold md:text-right">{sv.price}</p>
+        </Link>
+      ))}
+    </div>
+  </section>
 );
-};
 
-// Short links to the Dutch service pages and case studies (they carry the
-// SEO text; the home page stays a visual showcase).
-const SERVICES = [
-{ to: '/website-laten-maken', title: 'Website laten maken', line: 'Op maat, snel, vanaf €545.' },
-{ to: '/automatisatie', title: 'Automatisatie', line: 'Minder handwerk, vanaf €575.' },
-{ to: '/app-laten-ontwikkelen', title: 'App laten ontwikkelen', line: 'Van idee tot App Store.' },
+// Same amounts as /pricing and content/pages.ts.
+const PRICES = [
+  { name: 'Starter', once: 545, start: 195, monthly: 54 },
+  { name: 'Advanced', once: 1290, start: 385, monthly: 69 },
+  { name: 'Premium', once: 2350, start: 785, monthly: 115, from: true },
 ];
-const CASES = [
-{ to: '/realisaties/tuinen-piens', title: 'Tuinen Piens' },
-{ to: '/realisaties/detailing-bros', title: 'Detailing Bros' },
-{ to: '/realisaties/pizza-truck-herri', title: 'Pizza Truck Herri' },
-{ to: '/realisaties/a-poppa', title: 'A Poppa' },
-{ to: '/realisaties/kantara-international', title: 'Kantara International' },
+const euro = (n: number, lang: Lang) => `€${n.toLocaleString(lang === 'nl' ? 'nl-BE' : 'en-GB')}`;
+
+const Prices = ({ t, lang }: { t: Copy; lang: Lang }) => {
+  const [sub, setSub] = useState(false);
+  return (
+    <section id="prijzen" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
+      <div className="rounded-3xl bg-[#08171c]/85 p-5 md:p-12">
+        <Title>{t.prices.title}</Title>
+        <div className="mt-6 flex w-fit max-w-full rounded-full border border-white/20 p-1" role="group">
+          {[false, true].map((v) => (
+            <button key={String(v)} onClick={() => setSub(v)} aria-pressed={sub === v} className={`h-10 px-3 sm:px-5 whitespace-nowrap rounded-full text-sm font-semibold ${sub === v ? 'bg-white text-black' : 'text-white/80 hover:text-white'}`}>
+              {v ? t.prices.sub : t.prices.once}
+            </button>
+          ))}
+        </div>
+        <p className="mt-3 text-white/75" aria-live="polite">{sub ? t.prices.subNote : t.prices.onceNote}</p>
+        <div className="mt-8 divide-y divide-white/15 border-y border-white/15">
+          {PRICES.map((p, i) => (
+            <div key={p.name} className="grid grid-cols-[1fr_auto] gap-x-4 py-6 items-center">
+              <div>
+                <h3 className="text-xl font-bold">{p.name}</h3>
+                <p className="text-white/70 text-[15px]">{t.prices.packages[i]}</p>
+              </div>
+              <p className="text-right">
+                {p.from && !sub && <span className="text-white/70 text-sm mr-2">{t.prices.from}</span>}
+                <span className="text-3xl md:text-4xl font-bold tabular-nums">{euro(sub ? p.start : p.once, lang)}</span>
+                {sub && <span className="block max-w-[9rem] sm:max-w-none ml-auto text-sm text-white/75">{t.prices.start} {euro(p.monthly, lang)} {t.prices.month}</span>}
+              </p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-4 text-sm text-white/65">{t.prices.vat}</p>
+        <Link to="/pricing" className="mt-6 btn btn-line">{t.prices.all}</Link>
+      </div>
+    </section>
+  );
+};
+
+const Steps = ({ t }: { t: Copy }) => (
+  <section id="werkwijze" className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16">
+    <Title>{t.steps.title}</Title>
+    <ol className="space-y-7">
+      {t.steps.items.map(([name, text]) => (
+        <li key={name}>
+          <h3 className="text-xl md:text-2xl font-bold tracking-tight">{name}</h3>
+          <p className="mt-1 text-white/75">{text}</p>
+        </li>
+      ))}
+    </ol>
+  </section>
+);
+
+const AppCreator = ({ t }: { t: Copy }) => (
+  <section id="apps" className="max-w-6xl mx-auto px-6 py-16 md:py-24">
+    <div className="flex flex-col md:flex-row md:items-end md:justify-between gap-6">
+      <div>
+        <div className="flex items-center gap-4">
+          <img src="/owlog/icon.webp" alt="" width={64} height={64} className="w-14 h-14 rounded-2xl" />
+          <Title>{t.apps.title}</Title>
+        </div>
+        <p className="mt-3 text-white/75">{t.apps.desc}</p>
+      </div>
+      <div className="flex flex-wrap gap-3">
+        <Link to="/owlog" className="btn btn-solid">{t.apps.discover}</Link>
+        <a href="https://apps.apple.com/be/app/owlog/id6767484434" target="_blank" rel="noopener noreferrer" className="btn btn-line">{t.apps.store}</a>
+      </div>
+    </div>
+    <div className="mt-10 grid md:grid-cols-3 gap-4">
+      {['journal', 'stats', 'analytics'].map((s) => (
+        <img key={s} src={`/owlog/duo/${s}.webp`} alt={`Owlog ${s}`} loading="lazy" width={1600} height={1150} className="w-full h-auto aspect-[1600/1150] object-cover rounded-2xl border border-white/10" />
+      ))}
+    </div>
+  </section>
+);
+
+// Links to the Dutch articles (they carry the SEO text).
+const ARTICLES = [
+  { to: '/blog/wat-kost-een-website-laten-maken', title: 'Wat kost een website?' },
+  { to: '/blog/veelgestelde-vragen-website-laten-maken', title: 'Veelgestelde vragen' },
+  { to: '/blog/website-laten-maken-gent', title: 'Website laten maken in Gent' },
 ];
 
-const Services = () => (
-<section className="max-w-6xl mx-auto px-6 py-16 md:py-24 relative z-10" id="diensten">
-<div className="grid md:grid-cols-3 gap-4">
-{SERVICES.map((sv) => (
-<Link key={sv.to} to={sv.to} className="group rounded-3xl border border-white/10 bg-white/[0.04] hover:bg-white/[0.08] hover:border-white/25 transition-colors p-7">
-<div className="flex items-start justify-between gap-4">
-<h3 className="text-xl md:text-2xl font-bold tracking-tight">{sv.title}</h3>
-<ArrowUpRight className="w-5 h-5 text-white/50 group-hover:text-white transition-colors shrink-0" />
-</div>
-<p className="mt-2 text-white/60">{sv.line}</p>
-</Link>
-))}
-</div>
-<div className="mt-6 flex flex-wrap items-center justify-center md:justify-start gap-x-6 gap-y-3 text-sm text-white/60">
-<span className="text-xs uppercase tracking-[0.25em] text-white/45">Realisaties</span>
-{CASES.map((c) => <Link key={c.to} to={c.to} className="hover:text-white underline underline-offset-4 decoration-white/25">{c.title}</Link>)}
-<Link to="/blog/wat-kost-een-website-laten-maken" className="hover:text-white underline underline-offset-4 decoration-white/25">Wat kost een website?</Link>
-<Link to="/blog/veelgestelde-vragen-website-laten-maken" className="hover:text-white underline underline-offset-4 decoration-white/25">Veelgestelde vragen</Link>
-<Link to="/blog/website-laten-maken-gent" className="hover:text-white underline underline-offset-4 decoration-white/25">Website laten maken in Gent</Link>
-</div>
-</section>
+const Faq = ({ t }: { t: Copy }) => (
+  <section id="vragen" className="max-w-6xl mx-auto px-6 py-16 md:py-24 grid lg:grid-cols-[2fr_3fr] gap-8 lg:gap-16">
+    <div>
+      <Title>{t.faq.title}</Title>
+      <ul className="mt-5 space-y-2 text-[15px]" lang="nl">
+        {ARTICLES.map((a) => <li key={a.to}><Link to={a.to} className="text-white/75 hover:text-white underline underline-offset-4 decoration-white/30">{a.title}</Link></li>)}
+      </ul>
+    </div>
+    <div className="divide-y divide-white/15 border-y border-white/15">
+      {t.faq.items.map(([q, a]) => (
+        <details key={q} className="group">
+          <summary className="flex items-center justify-between gap-4 py-5 cursor-pointer list-none text-lg font-semibold [&::-webkit-details-marker]:hidden">
+            {q}
+            <Plus className="w-5 h-5 shrink-0 transition-transform group-open:rotate-45" aria-hidden="true" />
+          </summary>
+          <p className="pb-5 text-white/75">{a}</p>
+        </details>
+      ))}
+    </div>
+  </section>
 );
 
-const AppCreator = ({ t }: { t: any }) => {
-const shots = ['journal', 'stats', 'analytics'];
-return (
-<section className="max-w-6xl mx-auto px-6 py-32 md:py-48 relative z-10" id="apps">
-<div className="flex flex-col md:flex-row md:items-end md:justify-between gap-8 mb-14 text-center md:text-left">
-<div className="flex flex-col items-center md:items-start">
-<SectionEyebrow label={t.apps.title} tag={t.apps.status} />
-<div className="flex items-center gap-5">
-<img src="/owlog/icon.webp" alt="Owlog" width={80} height={80} className="w-16 h-16 md:w-20 md:h-20 rounded-[1.2rem]" />
-<h2 className="text-5xl md:text-7xl font-black tracking-tighter">{t.apps.subtitle}</h2>
-</div>
-<p className="mt-4 text-white/40 text-base md:text-lg">{t.apps.desc}</p>
-</div>
-<div className="flex flex-wrap items-center justify-center gap-3">
-<Link to="/owlog" className="inline-flex items-center gap-2 px-6 py-3 bg-white text-black rounded-full text-xs font-bold uppercase tracking-widest hover:scale-[1.03] transition-transform">
-{t.apps.discover} <ArrowUpRight className="w-4 h-4" />
-</Link>
-<a href="https://apps.apple.com/be/app/owlog/id6767484434" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 px-6 py-3 rounded-full border border-white/15 text-xs font-bold uppercase tracking-widest text-white/70 hover:text-white hover:border-white/40 transition-colors">
-App Store <ExternalLink className="w-3.5 h-3.5" />
-</a>
-</div>
-</div>
-<div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-{shots.map((s, i) => (
-<motion.div
-key={s}
-initial={{ opacity: 0, y: 40 }}
-whileInView={{ opacity: 1, y: 0 }}
-viewport={{ once: true, margin: "-60px" }}
-transition={{ delay: i * 0.12, duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
-className="rounded-3xl overflow-hidden border border-white/10 bg-white/5"
->
-<img src={`/owlog/duo/${s}.webp`} alt={`Owlog ${s}`} loading="lazy" width={1600} height={1150} className="w-full h-auto aspect-[1600/1150] object-cover" />
-</motion.div>
-))}
-</div>
-</section>
+const About = ({ t }: { t: Copy }) => (
+  <section id="over" className="max-w-6xl mx-auto px-6 py-24 md:py-36">
+    <p className="text-4xl md:text-7xl font-extrabold tracking-tight leading-[1.05] max-w-4xl text-balance">{t.about.title}</p>
+    <p className="mt-6 text-lg text-white/80 max-w-xl">{t.about.text}</p>
+    <p className="mt-2 text-lg font-semibold">{t.about.slogan}</p>
+  </section>
 );
-};
 
-const Contact = ({ t }: { t: any }) => {
-return (
-<section className="max-w-6xl mx-auto px-6 py-32 md:py-48 relative z-10 border-t border-white/5 text-center" id="contact">
-<h2 className="text-5xl md:text-8xl font-black tracking-tighter">{t.contact.subtitle}</h2>
-<div className="mt-12 flex flex-col sm:flex-row items-center justify-center gap-4">
-<WhatsAppButton label={t.contact.getInTouch} />
-<a href="mailto:info@ttrim.studio" className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full border border-white/15 text-sm font-medium text-white/80 hover:text-white hover:border-white/40 transition-colors">
-<Mail className="w-4 h-4" /> info@ttrim.studio
-</a>
-</div>
-</section>
+const Contact = ({ t }: { t: Copy }) => (
+  <section id="contact" className="max-w-6xl mx-auto px-6 py-20 md:py-32 border-t border-white/15">
+    <Title>{t.contact.title}</Title>
+    <div className="mt-8 flex flex-col sm:flex-row sm:flex-wrap items-start gap-3">
+      <WhatsAppButton label={t.cta} />
+      <a href="mailto:info@ttrim.studio" className="btn btn-line"><Mail className="w-4 h-4" aria-hidden="true" /> info@ttrim.studio</a>
+      <a href="tel:+32451130597" className="btn btn-line">+32 451 13 05 97</a>
+    </div>
+  </section>
 );
-};
 
 // --- App Root ---
 
 export default function App() {
-const [lang, setLang] = useState<'en' | 'nl'>('nl');
-const [navVisible, setNavVisible] = useState(true);
-const [lastScrollY, setLastScrollY] = useState(0);
-const t = translations[lang];
+  const [lang, setLang] = useState<Lang>('nl');
+  const [navVisible, setNavVisible] = useState(true);
+  const [scrollY, setScrollY] = useState(0);
+  const last = useRef(0);
+  const t = translations[lang];
 
-useEffect(() => {
-document.documentElement.style.scrollBehavior = 'smooth';
-return () => { document.documentElement.style.scrollBehavior = ''; };
-}, []);
+  useEffect(() => {
+    document.documentElement.style.scrollBehavior = 'smooth';
+    return () => { document.documentElement.style.scrollBehavior = ''; };
+  }, []);
 
-useEffect(() => {
-const handleScroll = () => {
-const currentScrollY = window.scrollY;
+  useEffect(() => { document.documentElement.lang = lang; return () => { document.documentElement.lang = 'nl'; }; }, [lang]);
 
-if (currentScrollY < 50) {
-setNavVisible(true);
-} else if (currentScrollY > lastScrollY) {
-setNavVisible(false);
-} else {
-setNavVisible(true);
-}
+  useEffect(() => {
+    const onScroll = () => {
+      const y = window.scrollY;
+      setNavVisible(y < 50 || y < last.current);
+      setScrollY(y);
+      last.current = y;
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-setLastScrollY(currentScrollY);
-};
+  return (
+    <div className="relative min-h-screen overflow-x-clip text-white selection:bg-brand/30">
+      <MeshBackground />
+      {/* Darkens the animated gradient so text stays readable over it. */}
+      <div className="pointer-events-none absolute inset-0 z-[1] bg-[#061418]/45" />
 
-window.addEventListener('scroll', handleScroll, { passive: true });
-return () => window.removeEventListener('scroll', handleScroll);
-}, [lastScrollY]);
+      <Navbar lang={lang} setLang={setLang} t={t} visible={navVisible} solid={scrollY > 50} />
+      <MobileWhatsApp label={t.cta} show={scrollY > 500} />
 
-return (
-<div className="relative min-h-screen overflow-x-clip text-white selection:bg-brand/30">
-{/* Noise Filters SVG */}
-<svg width="0" height="0" className="hidden" aria-hidden="true">
-<filter id="c3-noise">
-<feTurbulence type="fractalNoise" baseFrequency="0.9" numOctaves="2" stitchTiles="stitch" />
-<feColorMatrix type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.35 0" />
-<feComposite in2="SourceGraphic" operator="in" result="noise" />
-<feBlend in="SourceGraphic" in2="noise" mode="multiply" />
-</filter>
-</svg>
+      <main className="relative z-10">
+        <Hero t={t} />
+        <Portfolio t={t} />
+        <Services t={t} />
+        <Prices t={t} lang={lang} />
+        <Steps t={t} />
+        <AppCreator t={t} />
+        <Faq t={t} />
+        <About t={t} />
+        <Contact t={t} />
+      </main>
 
-{/* Animated MeshGradient Background */}
-<MeshBackground />
-{/* Vertical Guides */}
-<div className="hidden md:block pointer-events-none fixed inset-y-0 left-1/2 -translate-x-[calc(50%+36rem)] w-px bg-white/10 z-[5]" />
-<div className="hidden md:block pointer-events-none fixed inset-y-0 left-1/2 translate-x-[calc(-50%+36rem)] w-px bg-white/10 z-[5]" />
-
-<Navbar lang={lang} setLang={setLang} t={t} visible={navVisible} />
-<MobileWhatsApp label={t.cta} />
-
-<main className="relative z-10 pt-40 md:pt-52">
-<Hero t={t} />
-<Portfolio t={t} />
-<Services />
-<AppCreator t={t} />
-<Contact t={t} />
-</main>
-
-<footer className="relative z-10 pt-16 pb-32 md:pt-20 lg:pb-20 border-t border-white/10 text-center">
-<div className="max-w-6xl mx-auto px-6 flex flex-col items-center gap-10">
-<LogoMark className="opacity-80" />
-<nav className="flex flex-wrap justify-center gap-x-8 gap-y-4 text-xs uppercase font-semibold tracking-[0.25em] text-white/60">
-<button onClick={() => smoothScrollTo('portfolio')} className="uppercase tracking-[0.25em] hover:text-white transition-colors">{t.nav.portfolio}</button>
-<Link to="/pricing" className="hover:text-white transition-colors">Pricing</Link>
-<button onClick={() => smoothScrollTo('contact')} className="uppercase tracking-[0.25em] hover:text-white transition-colors">{t.nav.contact}</button>
-<a href="https://wa.me/32451130597" target="_blank" rel="noopener" className="hover:text-white transition-colors">WhatsApp</a>
-<button onClick={openCookieSettings} className="uppercase tracking-[0.25em] hover:text-white transition-colors">Cookies</button>
-</nav>
-<div className="flex flex-col items-center gap-2 text-[11px] tracking-[0.2em] uppercase text-white/45">
-<p>&copy; {new Date().getFullYear()} Trim Tahirsylaj · <Link to="/privacy" className="hover:text-white transition-colors underline underline-offset-4 decoration-white/30">{t.footer}</Link></p>
-<p>BTW BE1036404220</p>
-</div>
-</div>
-</footer>
-
-</div>
-);
+      <footer className="relative z-10 border-t border-white/15 pt-10 pb-28 lg:pb-10">
+        <div className="max-w-6xl mx-auto px-6 flex flex-col md:flex-row md:items-center md:justify-between gap-6 text-sm text-white/70">
+          <div className="flex items-center gap-4">
+            <img src="/brand/logo.webp" alt="ttrim.studio" className="w-12 h-12 object-contain" />
+            <p>&copy; {new Date().getFullYear()} Trim Tahirsylaj<br />BTW BE1036404220</p>
+          </div>
+          <nav className="flex flex-wrap gap-x-6 gap-y-2">
+            <Link to="/pricing" className="hover:text-white">{t.nav.pricing}</Link>
+            <a href={WA} target="_blank" rel="noopener noreferrer" className="hover:text-white">WhatsApp</a>
+            <Link to="/privacy" className="hover:text-white">{t.footer}</Link>
+            <button onClick={openCookieSettings} className="hover:text-white">Cookies</button>
+          </nav>
+        </div>
+      </footer>
+    </div>
+  );
 }
