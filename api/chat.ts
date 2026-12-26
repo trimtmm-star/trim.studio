@@ -20,6 +20,7 @@ const siteKnowledge = PAGES.map((p) => {
     .map((s) => `${s.h2}:\n` + s.blocks.map((b) =>
       b.type === 'p' ? b.text
         : b.type === 'list' ? b.items.map((i) => `- ${i}`).join('\n')
+        : b.type === 'links' ? b.items.map((l) => `- ${l.label}: ${l.text}`).join('\n')
         : [b.head.join(' | '), ...b.rows.map((r) => r.join(' | '))].join('\n')).join('\n'))
     .join('\n\n');
   const faq = (p.faq ?? []).map((f) => `V: ${f.q}\nA: ${f.a}`).join('\n');
