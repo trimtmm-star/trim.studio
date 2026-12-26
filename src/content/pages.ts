@@ -245,7 +245,7 @@ export const PAGES: ContentPage[] = [
           {
             type: 'links',
             items: [
-              { to: '/realisaties/a-poppa', label: 'A Poppa, Vrijdagmarkt', text: 'een Italiaans restaurant. Gasten zien de openingsuren, bekijken het menu en het afhaalmenu, en reserveren.' },
+              { to: '/realisaties/a-poppa', label: 'A Poppa, Eilanderskaai', text: 'een Italiaans restaurant. Gasten zien de openingsuren, bekijken het menu en het afhaalmenu, en reserveren.' },
               { to: '/realisaties/tuinen-piens', label: 'Tuinen Piens', text: 'tuinonderhoud, afsluitingen, snoeiwerk en terrassen. De voor-en-na foto toont meteen het verschil.' },
             ],
           },
@@ -520,7 +520,7 @@ export const PAGES: ContentPage[] = [
             items: [
               'Bovenaan staat of het restaurant open is en wanneer het opent',
               'Het menu en een apart afhaalmenu',
-              'Openingsuren en het adres op de Vrijdagmarkt, met een knop voor de route',
+              'Openingsuren en het adres op de Eilanderskaai, met een knop voor de route',
               'Een galerij die de sfeer van de zaak toont',
             ],
           },
