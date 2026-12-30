@@ -56,7 +56,7 @@ const documents: Record<string, Doc> = {
   },
   terms: {
     title: 'Terms of Use',
-    updated: 'Effective May 14, 2026',
+    updated: 'Effective December 30, 2026',
     intro: 'By installing and using Owlog (“the app”) you agree to these terms.',
     sections: [
       { h: '1. What Owlog is', body: [
@@ -85,7 +85,7 @@ const documents: Record<string, Doc> = {
         'Owlog is provided “as is”, without warranty of any kind. To the maximum extent permitted by law, the developer is not liable for any loss, including financial loss, arising from your use of the app.',
       ]},
       { h: '8. Governing law', body: [
-        'These terms are governed by the laws of Italy. Disputes are subject to the exclusive jurisdiction of the courts of the developer’s place of residence, unless a mandatory consumer law applies.',
+        'These terms are governed by the laws of Belgium. Disputes are subject to the exclusive jurisdiction of the courts of the developer’s place of residence, unless a mandatory consumer law applies.',
       ]},
       { h: '9. Contact', body: [`For questions about these terms, write to ${EMAIL}.`] },
     ],
