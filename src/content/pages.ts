@@ -594,7 +594,7 @@ export const PAGES: ContentPage[] = [
   {
     path: '/blog/wat-kost-een-website-laten-maken',
     kind: 'article',
-    title: 'Wat kost een website laten maken in België? (2026) | ttrim.studio',
+    title: 'Wat kost een website laten maken in België? (2027) | ttrim.studio',
     description:
       'Een website laten maken kost bij mij tussen €545 en €2.350+, of vanaf €195 met een abonnement. Zo zie je waar de prijs van afhangt.',
     eyebrow: 'Blog · Prijzen',
